@@ -1,0 +1,17 @@
+<script setup lang="ts">
+import { useCwaResourceManagerTab } from '#imports'
+
+const { exposeMeta } = useCwaResourceManagerTab({ name: 'Upload' })
+
+defineExpose(exposeMeta)
+</script>
+
+<template>
+  <CwaUiManagerTab>
+    <CwaUiImageAlt
+      field="file"
+      alt-field="alt"
+      label="Image"
+    />
+  </CwaUiManagerTab>
+</template>

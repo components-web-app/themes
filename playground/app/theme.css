@@ -1,0 +1,18 @@
+@import "./css/shell.css";
+@import "./css/content.css";
+@import "./css/parts.css";
+@import "./css/blog.css";
+@import "./css/contact.css";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  .dark {
+    --ui-bg: #0c0c0f;
+    --ui-text: #dcdce2;
+    --ui-text-muted: #a9a9b4;
+    --ui-radius: 0.75rem;
+  }
+}

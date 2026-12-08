@@ -1,0 +1,12 @@
+@layer components {
+  .c-quote blockquote { font-size: clamp(1.625rem, 3.4vw, 2.5rem); }
+
+  .c-price { border-radius: 1.25rem; background: #17171b; }
+  .c-price > :first-child { font-weight: 500; }
+  .c-price-highlight { background: var(--ui-primary); color: var(--ui-bg); }
+
+  .c-question { border-color: #2a2a31; }
+  .c-content > .c-question + .c-question { margin-top: -2.5rem; }
+
+  .c-video { border-radius: 1.5rem; }
+}

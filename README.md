@@ -1,0 +1,36 @@
+# CWA themes
+
+Themes, components and example pages for the [CWA template](https://github.com/components-web-app/components-web-app), which starts plain.
+
+| Theme | |
+|---|---|
+| `base` | Every component, page template, entity, form and example page, with a simple look. The other themes need it. |
+| `playground` | The dark CWA playground look |
+| `bistro` | A light restaurant look |
+
+Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2.0.0-alpha.45 (not released yet) or an edge build with cwa-nuxt-module#563.
+
+## Add one
+
+In a CWA project with its stack running (`sh bin/up`), with this repository cloned beside it:
+
+```sh
+cwa add ../themes/playground
+cwa remove playground
+```
+
+`cwa` comes with `create-cwa`. In the template repository it's `node packages/create-cwa/bin/cwa.js`.
+
+## A theme's folder
+
+- `theme.json`: its name, the themes it needs, the npm packages its code imports and the oldest `@cwa/nuxt` it works with.
+- `app/`: a Nuxt layer, copied to `app/themes/<name>/`. Its `theme.css` is added to the site's CSS.
+- `api/`: PHP classes, serializer config and tests, copied to the same paths under `api/`.
+
+`cwa add` puts the packages a project doesn't have yet in `app/package.json` and its lockfile, and `cwa remove` takes those out again. List peer dependencies that aren't `vue`, `nuxt` or `tailwindcss` too.
+
+There are no migrations here. `cwa add` generates one from the entities, so it fits whatever tables the project already has.
+
+## The text editor
+
+`base` has the TipTap editor with co-editing (`base/app/app/components/TipTapHtmlEditor.vue`, `base/app/app/tiptap/`), `HtmlField` and the `HtmlContent` entity. Sites made from a template older than this repository have their own copy in `app/app/`: take editor fixes from here, the component and the `tiptap/` folder together.

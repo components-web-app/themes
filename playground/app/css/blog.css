@@ -1,0 +1,17 @@
+@layer components {
+  .c-post a:hover .c-post-title { color: var(--ui-text-highlighted); }
+  .c-post-image { border-radius: 1.25rem; }
+  .c-post-image img { transition: transform 0.4s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .c-post a:hover img { transform: scale(1.04); }
+  }
+  .c-article { margin-bottom: -1.5rem; }
+  .c-article .prose > p:first-child { font-size: clamp(1.4375rem, 2.3vw, 1.75rem); line-height: 1.4; color: var(--ui-text-highlighted); }
+}
+
+/* Same layer as the typography plugin, which it adjusts. */
+@layer utilities {
+  .c-article .prose { font-size: 1.25rem; line-height: 1.65; }
+  .c-article .prose > p:first-child { margin-bottom: 1.375rem; }
+  .c-article .prose h2 { margin-block: 3rem 0.875rem; line-height: 1.2; font-weight: 500; }
+}

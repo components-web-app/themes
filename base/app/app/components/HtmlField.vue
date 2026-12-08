@@ -1,0 +1,42 @@
+<template>
+  <LazyTipTapHtmlEditor
+    v-if="$cwa.admin.isEditing"
+    :model="resourceModel"
+    :iri="iri"
+    field="html"
+    :disabled="disableEditor"
+    data-placeholder="Add some text"
+    :class="{ 'is-empty opacity-50 text-inherit': disableEditor && !html }"
+    :editor-classes="proseClass"
+  />
+  <div
+    v-else
+    ref="container"
+    v-cwa-html="html"
+    :class="proseClass"
+  />
+</template>
+
+<script setup lang="ts">
+import { computed, inject, ref, toRef } from 'vue'
+import { useCwa, useHtmlContent, useHtmlField } from '#imports'
+
+const props = withDefaults(defineProps<{ iri: string, proseClass?: string }>(), { proseClass: 'prose max-w-none' })
+const $cwa = useCwa()
+// A page template can provide this to change the HTML visitors see, e.g. to add ids to its headings.
+const transformHtml = inject<(html?: string) => string>('transformHtml', html => html ?? '')
+const html = computed<string>(() => transformHtml($cwa.resources.getResource(props.iri).value?.data?.html))
+const container = ref<null | HTMLElement>(null)
+const { vCwaHtml } = useHtmlContent(container, html)
+const { resourceModel, disableEditor } = useHtmlField(toRef(props, 'iri'))
+</script>
+
+<style>
+.prose p.is-editor-empty:first-child::before,
+div.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+</style>

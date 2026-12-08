@@ -1,0 +1,6 @@
+@layer components {
+  /* Nuxt UI's fields round their corners by 1.5 times --ui-radius: 12px here. */
+  .c-form { --ui-radius: 0.5rem; --ui-error: #ff9d9b; padding: clamp(1.375rem, 3vw, 2.5rem); border-radius: 1.5rem; background: #17171b; }
+  .c-form .c-button { border-color: var(--ui-primary); background: var(--ui-primary); color: #111113; }
+  .c-form .c-button:hover { border-color: #7df0e2; background: #7df0e2; }
+}

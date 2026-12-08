@@ -1,0 +1,8 @@
+{
+  "name": "playground",
+  "description": "The dark CWA playground look",
+  "needs": [
+    "base"
+  ],
+  "module": "2.0.0-alpha.45"
+}

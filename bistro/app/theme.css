@@ -1,0 +1,18 @@
+@import "./css/shell.css";
+@import "./css/content.css";
+@import "./css/parts.css";
+@import "./css/blog.css";
+@import "./css/contact.css";
+
+@theme {
+  --font-sans: 'Lora', Georgia, serif;
+}
+
+@layer base {
+  :root {
+    --ui-bg: #faf6ee;
+    --ui-bg-elevated: #f1e9da;
+    --ui-border: #dccfb8;
+    --ui-radius: 0rem;
+  }
+}

@@ -1,0 +1,40 @@
+/*
+ * The classes a theme can restyle, in `@layer components`. They're public API: keep them few.
+ * shell:   c-container c-content c-stack c-page-heading[data-size] c-title c-title-underlined c-intro c-buttons c-nav-link[data-active] c-button c-button-outline
+ * content: c-section c-section-header c-section-title c-card c-card-plain c-card-image c-card-body c-card-title c-image c-panel c-callout
+ * parts:   c-quote c-price c-price-amount c-price-highlight c-question c-question-title c-video c-video-play
+ * blog:    c-posts c-post c-post-image c-post-title c-article c-article-image c-related
+ * contact: c-form
+ */
+@import "./css/typography.css";
+@import "./css/shell.css";
+@import "./css/content.css";
+@import "./css/parts.css";
+@import "./css/blog.css";
+@import "./css/contact.css";
+
+@layer base {
+  html, body, #__nuxt { min-height: 100%; }
+  body { display: flex; }
+  #__nuxt { flex-grow: 1; min-width: 0; }
+}
+
+/* Doubled to beat the typography plugin, which is in the same layer. */
+@layer utilities {
+  .prose.prose {
+    --tw-prose-body: var(--ui-text);
+    --tw-prose-headings: var(--ui-text-highlighted);
+    --tw-prose-links: var(--ui-primary);
+    --tw-prose-bold: var(--ui-text-highlighted);
+    --tw-prose-counters: var(--ui-text-muted);
+    --tw-prose-bullets: var(--ui-text-dimmed);
+    --tw-prose-hr: var(--ui-border);
+    --tw-prose-quotes: var(--ui-text-highlighted);
+    --tw-prose-quote-borders: var(--ui-primary);
+    --tw-prose-code: var(--ui-text-highlighted);
+    --tw-prose-pre-bg: var(--ui-bg-elevated);
+    --tw-prose-pre-code: var(--ui-text);
+    --tw-prose-th-borders: var(--ui-border-accented);
+    --tw-prose-td-borders: var(--ui-border);
+  }
+}

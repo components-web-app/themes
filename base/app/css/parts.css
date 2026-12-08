@@ -1,0 +1,22 @@
+@layer components {
+  .c-quote { max-width: 54rem; margin-inline: auto; text-align: center; overflow-wrap: break-word; text-wrap: balance; }
+  .c-quote blockquote { margin-bottom: 1rem; font-size: 1.75rem; line-height: 1.25; color: var(--ui-text-highlighted); }
+
+  .c-price { padding: 1.75rem; border-radius: calc(var(--ui-radius) * 2); background: var(--ui-bg-elevated); color: var(--ui-text-highlighted); overflow-wrap: break-word; }
+  .c-price-amount { margin-block: 0.25rem; font-size: 2.75rem; line-height: 1.2; font-weight: 500; }
+  /* The 700 shade, as white text is hard to read on most primary colours. */
+  .c-price-highlight { background: var(--ui-color-primary-700); color: white; }
+
+  /* Neighbouring questions touch, unless they're side by side. */
+  .c-question { border-top: 1px solid var(--ui-border); }
+  .c-question + .c-question { margin-top: -1.5rem; }
+  .c-content > .c-question + .c-question { margin-top: -4rem; }
+  [class*='c-stack]:grid'] > .c-stack > .c-question + .c-question { margin-top: 0; }
+  .c-question-title { min-height: 4rem; padding-block: 0.75rem; font-size: 1.25rem; line-height: 1.4; font-weight: 500; color: var(--ui-text-highlighted); }
+  .c-question-title:focus-visible { outline-offset: 0; }
+  .c-question-title::-webkit-details-marker { display: none; }
+
+  .c-video { aspect-ratio: 16 / 9; border-radius: calc(var(--ui-radius) * 2); background: var(--ui-bg-elevated); }
+  .c-video-play { width: 5.25rem; height: 5.25rem; border-radius: 50%; background: var(--ui-bg-inverted); color: var(--ui-text-inverted); }
+  .c-video-play:focus-visible { outline: 3px solid var(--ui-primary); outline-offset: 4px; }
+}
