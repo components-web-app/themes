@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
 import { computed, inject, ref, toRef } from 'vue'
-import { useCwa, useHtmlContent, useHtmlField } from '#imports'
+import { useCwa, useCwaHtmlContent, useHtmlField } from '#imports'
 
 const props = withDefaults(defineProps<{ iri: string, proseClass?: string }>(), { proseClass: 'prose max-w-none' })
 const $cwa = useCwa()
@@ -27,7 +27,7 @@ const $cwa = useCwa()
 const transformHtml = inject<(html?: string) => string>('transformHtml', html => html ?? '')
 const html = computed<string>(() => transformHtml($cwa.resources.getResource(props.iri).value?.data?.html))
 const container = ref<null | HTMLElement>(null)
-const { vCwaHtml } = useHtmlContent(container, html)
+const { vCwaHtml } = useCwaHtmlContent(container, html)
 const { resourceModel, disableEditor } = useHtmlField(toRef(props, 'iri'))
 </script>
 

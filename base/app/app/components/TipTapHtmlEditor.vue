@@ -161,7 +161,7 @@ const parseOptions = { preserveWhitespace: true } as const
 const SETTLE_MS = 1500
 const OWN_SAVES = 20
 
-const { model: html, remoteChange, focusedBy, focusListeners, states } = props.model
+const { model: html, remoteChange, focusedBy, focusListeners, state } = props.model
 const $cwa = useCwa()
 const event = `yjs:${props.field}`
 const { send, on, peers } = useCwaRealtime<Record<string, YSyncData>>(() => props.iri)
@@ -407,7 +407,7 @@ watch(saver, isSaver => isSaver && settleSoon())
 
 watch([heard, inField], showRemoteCursors)
 
-watch(() => states.submitting.value, (submitting, before) => {
+watch(() => state.value.status === 'saving', (submitting, before) => {
   before && !submitting && saver.value && settleSoon()
 })
 

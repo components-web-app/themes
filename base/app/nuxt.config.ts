@@ -3,23 +3,6 @@ const isEditor = (id: string) => id.endsWith('components/TipTapHtmlEditor.vue')
 
 export default defineNuxtConfig({
   $meta: { name: 'base' },
-  cwa: {
-    pageData: {
-      BlogArticleData: {
-        name: 'Blog Articles',
-        properties: {
-          image: 'Hero Image',
-          htmlContent: 'Article Body',
-        },
-      },
-      NestedPageData: {
-        name: 'Nested Topics',
-        properties: {
-          introContent: 'Introduction Content',
-        },
-      },
-    },
-  },
   // Pre-bundled, or the dev server reloads the page the first time someone edits text.
   vite: { optimizeDeps: { include: ['@tiptap/extension-collaboration', '@tiptap/extension-link', '@tiptap/y-tiptap', 'yjs'] } },
   hooks: {

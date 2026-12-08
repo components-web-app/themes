@@ -8,7 +8,7 @@ Themes, components and example pages for the [CWA template](https://github.com/c
 | `playground` | The dark CWA playground look |
 | `bistro` | A light restaurant look |
 
-Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2.0.0-alpha.45 (not released yet) or an edge build with cwa-nuxt-module#563.
+Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2.0.0-alpha.45.
 
 ## Add one
 
