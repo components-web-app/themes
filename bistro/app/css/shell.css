@@ -1,3 +1,0 @@
-@layer components {
-  .c-title { padding-bottom: 1rem; border-bottom: 4px double var(--ui-primary); font-size: 3rem; font-style: italic; font-weight: 400; color: var(--ui-primary); }
-}

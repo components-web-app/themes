@@ -1,0 +1,28 @@
+@layer components {
+  .c-title { font-family: var(--font-display); font-weight: 400; }
+  .c-page-heading { padding-top: 3.5rem; text-align: center; }
+  .c-page-heading .c-title { font-size: clamp(2.5rem, 6vw, 3.5rem); }
+  .c-buttons { justify-content: center; }
+  .c-button { border-radius: 999px; padding-inline: 1.625rem; }
+
+  /* Home's picture fills the top of the page, with the title on the wall above the cheese. */
+  .c-hero { position: relative; display: grid; min-height: clamp(34rem, 50vw, 46rem); background: #24382c; color: #f6efdf; }
+  .c-hero-image { position: absolute; inset: 0; overflow: hidden; }
+  .c-hero .c-page-heading { position: relative; align-self: start; justify-self: center; padding-top: clamp(3rem, 6vw, 5.5rem); }
+  .c-hero .c-page-heading[data-size='large'] .c-title { font-size: clamp(2.75rem, 7vw, 5rem); color: #fff; }
+  .c-hero .c-intro { font-size: 1.25rem; }
+  .c-hero .c-button { border-color: #f4c95d; background: #f4c95d; color: #261f17; }
+  .c-hero .c-button:hover { border-color: #ffdc85; background: #ffdc85; }
+  .c-hero .c-button-outline { border-color: #f6efdf; background: transparent; color: #fff; }
+  .c-hero .c-button-outline:hover { border-color: #fff; background: rgb(255 255 255 / 12%); }
+
+  .c-footer { background: #1f3529; color: #e9e0cc; }
+  .c-footer .c-nav-link:hover { color: #fff; text-decoration: underline; }
+  .c-footer :focus-visible { outline-color: #f4c95d; }
+}
+
+/* In utilities, as base's prose colours are. */
+@layer utilities {
+  .c-footer .prose.prose { --tw-prose-body: #e9e0cc; --tw-prose-headings: #fff; --tw-prose-links: #f4c95d; --tw-prose-bold: #fff; font-size: 1rem; }
+  .c-footer .prose.prose h2 { margin-block: 0 0.5rem; font-size: 1.375rem; }
+}

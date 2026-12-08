@@ -6,7 +6,7 @@ Themes, components and example pages for the [CWA template](https://github.com/c
 |---|---|
 | `base` | Every component, page template, entity, form and example page, with a simple look. The other themes need it. |
 | `playground` | The dark CWA playground look |
-| `bistro` | A light restaurant look |
+| `cheese-shop` | A small shop, with its own pages, pictures and order form |
 
 Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2.0.0-alpha.45.
 
@@ -28,6 +28,8 @@ cwa remove playground
 - `api/`: PHP classes, serializer config and tests, copied to the same paths under `api/`.
 
 `cwa add` puts the packages a project doesn't have yet in `app/package.json` and its lockfile, and `cwa remove` takes those out again. List peer dependencies that aren't `vue`, `nuxt` or `tailwindcss` too.
+
+A theme can replace `base`'s example pages with its own: see `cheese-shop/api/src/DataFixtures/Theme/CheeseShop/`.
 
 There are no migrations here. `cwa add` generates one from the entities, so it fits whatever tables the project already has.
 

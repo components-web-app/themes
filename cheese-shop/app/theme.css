@@ -1,0 +1,20 @@
+@import "./css/shell.css";
+@import "./css/content.css";
+
+@theme {
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+}
+
+@layer base {
+  :root {
+    --ui-primary: #1f4d3a;
+    --ui-bg: #fbf7ee;
+    --ui-bg-elevated: #f3ebd9;
+    --ui-border: #dfd3bb;
+    --ui-text: #40382e;
+    --ui-text-muted: #6b6052;
+    --ui-text-highlighted: #261f17;
+    --ui-radius: 0.25rem;
+  }
+}

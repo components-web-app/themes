@@ -1,0 +1,8 @@
+{
+  "name": "cheese-shop",
+  "description": "A small shop, with its own pages, pictures and order form",
+  "needs": [
+    "base"
+  ],
+  "module": "2.0.0-alpha.45"
+}

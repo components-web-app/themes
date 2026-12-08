@@ -1,8 +1,0 @@
-{
-  "name": "bistro",
-  "description": "A light restaurant look with a serif font",
-  "needs": [
-    "base"
-  ],
-  "module": "2.0.0-alpha.45"
-}

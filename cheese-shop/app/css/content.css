@@ -1,0 +1,15 @@
+@layer components {
+  .c-section-title { font-family: var(--font-display); font-size: 2.25rem; font-weight: 400; }
+  .c-card { border-color: transparent; }
+  .c-card-image { aspect-ratio: 4 / 3; }
+  .c-card-title, .c-post-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; }
+  .c-article-image { max-width: 46rem; margin-inline: auto; }
+  .c-quote blockquote { font-family: var(--font-display); }
+  .c-price { text-align: center; }
+  .c-price-amount { font-family: var(--font-display); font-weight: 400; }
+  .c-price-highlight { background: var(--ui-primary); }
+}
+
+@layer utilities {
+  .prose.prose :is(h2, h3) { font-family: var(--font-display); font-weight: 400; }
+}
