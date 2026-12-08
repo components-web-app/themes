@@ -70,8 +70,8 @@ class ComponentsScaffoldPart implements ScaffoldPartInterface
     {
         $video = new Video();
         $video->title = 'A short video';
-        $video->url = 'https://vimeo.com/887704870';
-        $video->file = $this->content->file('glass-4.webp');
+        $video->url = 'https://vimeo.com/1253575602';
+        $video->file = $this->content->file('video.webp');
 
         return $cwa->publish($video);
     }
