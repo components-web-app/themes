@@ -15,11 +15,11 @@ Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2
 In a CWA project with its stack running (`sh bin/up`):
 
 ```sh
-cwa add playground
-cwa remove playground
+npx -p create-cwa cwa add playground
+npx -p create-cwa cwa remove playground
 ```
 
-It downloads the theme from here. To use your own copy, pass its folder: `cwa add ../themes/playground`.
+It downloads the theme from here. To use your own copy, pass its folder: `npx -p create-cwa cwa add ../themes/playground`.
 
 `cwa` comes with `create-cwa`. In the template repository it's `node packages/create-cwa/bin/cwa.js`.
 
