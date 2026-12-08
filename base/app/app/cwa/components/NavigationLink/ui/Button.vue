@@ -3,6 +3,7 @@
     :to="resource?.data?.url"
     class="c-button"
     data-inline
+    @click.capture="edit"
   >
     {{ resource?.data?.label || 'No Link Label' }}
   </CwaLink>
@@ -20,6 +21,14 @@ defineCwaConfig({
 })
 
 const props = defineProps<IriProp>()
-const { resource, exposeMeta } = useCwaComponent(props)
+const { resource, exposeMeta, $cwa } = useCwaComponent(props)
+// Signing in again does nothing for an admin, so a button to the login page turns editing on.
+const edit = (event: MouseEvent) => {
+  if (resource.value?.data?.url === '/login' && $cwa.auth.isAdmin.value && !$cwa.admin.isEditing) {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    $cwa.admin.toggleEdit(true)
+  }
+}
 defineExpose(exposeMeta)
 </script>
