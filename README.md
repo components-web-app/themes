@@ -12,20 +12,22 @@ Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2
 
 ## Add one
 
-In a CWA project with its stack running (`sh bin/up`), with this repository cloned beside it:
+In a CWA project with its stack running (`sh bin/up`):
 
 ```sh
-cwa add ../themes/playground
+cwa add playground
 cwa remove playground
 ```
+
+It downloads the theme from here. To use your own copy, pass its folder: `cwa add ../themes/playground`.
 
 `cwa` comes with `create-cwa`. In the template repository it's `node packages/create-cwa/bin/cwa.js`.
 
 ## A theme's folder
 
-- `theme.json`: its name, the themes it needs, the npm packages its code imports and the oldest `@cwa/nuxt` it works with.
+- `theme.json`: its name, the themes it needs, the npm packages its code imports (`packages`), the Composer packages it uses (`composer`) and the oldest `@cwa/nuxt` it works with.
 - `app/`: a Nuxt layer, copied to `app/themes/<name>/`. Its `theme.css` is added to the site's CSS.
-- `api/`: PHP classes, serializer config and tests, copied to the same paths under `api/`.
+- `api/`: PHP classes, serializer config, tests and new YAML files in `config/packages/` and `config/routes/`, copied to the same paths under `api/`.
 
 `cwa add` puts the packages a project doesn't have yet in `app/package.json` and its lockfile, and `cwa remove` takes those out again. List peer dependencies that aren't `vue`, `nuxt` or `tailwindcss` too.
 
