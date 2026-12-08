@@ -1,7 +1,7 @@
 /*
  * The classes a theme can restyle, in `@layer components`. They're public API: keep them few.
  * shell:   c-container c-content c-stack c-page-heading[data-size] c-title c-title-underlined c-intro c-buttons c-nav-link[data-active] c-button c-button-outline
- * content: c-section c-section-header c-section-title c-card c-card-plain c-card-image c-card-body c-card-title c-image c-panel c-callout
+ * content: c-section c-section-header c-section-title c-card c-card-plain c-card-linked c-card-link c-card-image c-card-body c-card-title c-image c-panel c-callout
  * parts:   c-quote c-price c-price-amount c-price-highlight c-question c-question-title c-video c-video-play
  * blog:    c-posts c-post c-post-image c-post-title c-article c-article-image c-related
  * contact: c-form

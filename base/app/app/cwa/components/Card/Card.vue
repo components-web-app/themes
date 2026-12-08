@@ -1,9 +1,7 @@
 <template>
-  <component
-    :is="url && !$cwa.admin.isEditing ? CwaLink : 'div'"
-    :to="$cwa.admin.isEditing ? undefined : url"
+  <div
     class="c-card"
-    :class="{ 'c-card-plain': !files.file?.displayMedia }"
+    :class="{ 'c-card-plain': !files.file?.displayMedia, 'c-card-linked': linked }"
   >
     <img
       v-if="files.file?.displayMedia"
@@ -18,12 +16,18 @@
         :is="tag"
         class="c-card-title flex items-center justify-between gap-4"
       >
-        <InlineText
-          :iri="iri"
-          field="title"
-          label="Title"
-          placeholder="Add a title"
-        />
+        <component
+          :is="linked ? CwaLink : 'span'"
+          :to="linked ? url : undefined"
+          class="c-card-link min-w-0"
+        >
+          <InlineText
+            :iri="iri"
+            field="title"
+            label="Title"
+            placeholder="Add a title"
+          />
+        </component>
         <UIcon
           v-if="url && !files.file?.displayMedia"
           name="i-lucide-arrow-right"
@@ -42,7 +46,7 @@
         />
       </p>
     </div>
-  </component>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -61,6 +65,8 @@ defineCwaConfig({
 const props = defineProps<IriProp>()
 const { resource, exposeMeta, files, $cwa } = useCwaComponent(props, [withFile({ imagineFilterName: 'general' })])
 const url = computed(() => resource.value?.data?.url)
+// Only the title is a link, stretched over the card: swapping the whole card for editing made its picture blink.
+const linked = computed(() => !!url.value && !$cwa.admin.isEditing)
 const tag = useHeadingTag()
 defineExpose(exposeMeta)
 </script>
