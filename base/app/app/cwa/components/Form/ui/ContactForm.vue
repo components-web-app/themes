@@ -16,6 +16,9 @@
           class="w-full"
           autocomplete="name"
           required
+          v-bind="checkIcon(name)"
+          @blur="name.onBlur"
+          @input="name.onInput"
         />
       </UFormField>
       <UFormField
@@ -29,6 +32,9 @@
           type="email"
           autocomplete="email"
           required
+          v-bind="checkIcon(email)"
+          @blur="email.onBlur"
+          @input="email.onInput"
         />
       </UFormField>
       <UFormField
@@ -42,6 +48,8 @@
           :items="project.vars.value?.choices || []"
           value-key="value"
           label-key="label"
+          @update:model-value="project.onInput()"
+          @blur="project.onBlur"
         />
       </UFormField>
     </div>
@@ -55,12 +63,16 @@
         class="w-full"
         :rows="5"
         required
+        v-bind="checkIcon(message)"
+        @blur="message.onBlur"
+        @input="message.onInput"
       />
     </UFormField>
     <div class="flex flex-wrap items-center gap-4">
       <button
         type="submit"
         class="c-button cursor-pointer"
+        @mousedown.prevent
       >
         Send message
       </button>
@@ -68,23 +80,23 @@
         role="status"
         class="text-primary"
       >
-        {{ form.submitting.value ? 'Checking…' : form.success.value ? 'That all looks right.' : '' }}
+        {{ form.submitting.value ? 'Checking…' : form.success.value && !fieldErrors.length ? 'That all looks right.' : '' }}
       </p>
       <p
         role="alert"
-        :class="fieldErrors.length ? 'sr-only' : 'text-error'"
+        :class="problems.length ? 'sr-only' : 'text-error'"
       >
-        {{ failed ? fieldErrors.join(' ') || form.formErrors.value[0] || 'Something went wrong. Try again.' : '' }}
+        {{ failed ? problems.join(' ') || form.formErrors.value[0] || 'Something went wrong. Try again.' : '' }}
       </p>
     </div>
   </form>
 </template>
 
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { toRef } from 'vue'
 import type { IriProp } from '#cwa/composables/cwa-resource'
 import { defineCwaConfig, useCwaForm, useCwaFormInput, useCwaResource } from '#imports'
-import { useFormSend } from '../_parts/use-form-send'
+import { checkIcon, useFormSend } from '../_parts/use-form-send'
 
 defineCwaConfig({ name: 'Contact Form' })
 
@@ -93,14 +105,12 @@ const iri = toRef(props, 'iri')
 const { exposeMeta } = useCwaResource(iri)
 defineExpose(exposeMeta)
 
-// Answers are only checked on Send: errors that come and go while typing move the button, and clicks miss it.
+// Each answer is checked as you type. Pressing Send doesn't leave the field, or its error could move the button mid-click.
 const form = useCwaForm(iri)
 const name = useCwaFormInput(iri, 'contact_form[name]')
 const email = useCwaFormInput(iri, 'contact_form[email]')
 const project = useCwaFormInput(iri, 'contact_form[project]')
 const message = useCwaFormInput(iri, 'contact_form[message]')
-const errorOf = (field: typeof name) => field.displayErrors.value ? field.errors.value[0] : undefined
-const fieldErrors = computed(() => [name, email, project, message].map(errorOf).filter(Boolean))
 
-const { element, failed, send } = useFormSend(form)
+const { element, errorOf, failed, fieldErrors, problems, send } = useFormSend(form, [name, email, project, message])
 </script>

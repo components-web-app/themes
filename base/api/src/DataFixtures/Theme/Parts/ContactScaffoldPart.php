@@ -28,7 +28,7 @@ class ContactScaffoldPart implements ScaffoldPartInterface
         $cwa->page('contact', 'PrimaryPageTemplate', layout: 'main', route: '/contact', routeName: 'contact-page',
             configure: function (PageBuilder $p) use ($note) {
                 $p->title('Contact')->metaDescription('A form with error messages.');
-                $p->group('heading', allow: [Title::class], max: 1)->add($this->content->title('Contact', 'Send it empty to see the error messages.'));
+                $p->group('heading', allow: [Title::class], max: 1)->add($this->content->title('Contact', 'It checks your answers as you type.'));
                 $p->group('primary')
                     ->add($this->content->form(ContactFormType::class, 'ContactForm'))
                     ->add($note);
