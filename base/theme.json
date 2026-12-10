@@ -2,7 +2,7 @@
   "name": "base",
   "description": "Every component, page template and example page, with a simple look",
   "needs": [],
-  "module": "2.0.0-alpha.45",
+  "module": "2.0.0-alpha.49",
   "packages": {
     "@tailwindcss/typography": "^0.5.20",
     "@tiptap/core": "^3.33.1",

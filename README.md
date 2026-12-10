@@ -8,7 +8,7 @@ Themes, components and example pages for the [CWA template](https://github.com/c
 | `playground` | The dark CWA playground look |
 | `cheese-shop` | A small shop, with its own pages, pictures and order form |
 
-Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2.0.0-alpha.45.
+Themes are Nuxt layers with their own `cwa/` folders, so they need `@cwa/nuxt` 2.0.0-alpha.49.
 
 ## Add one
 
