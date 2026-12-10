@@ -1,4 +1,4 @@
-import { computed, nextTick, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 import { useCwaResourceModel, useCwa } from '#imports'
 
@@ -32,8 +32,15 @@ export const useHtmlField = (iriRef: Ref<string>) => {
     flush: 'post'
   })
 
+  // The read-only HTML stays on screen until the editor has rendered.
+  const editorReady = ref(false)
+  watch(() => $cwa.admin.isEditing, (editing) => {
+    editing || (editorReady.value = false)
+  })
+
   return {
     resourceModel,
-    disableEditor
+    disableEditor,
+    editorReady
   }
 }

@@ -7,10 +7,12 @@
     :disabled="disableEditor"
     data-placeholder="Add some text"
     :class="{ 'is-empty opacity-50 text-inherit': disableEditor && !html }"
+    :hidden="!editorReady"
     :editor-classes="proseClass"
+    @ready="editorReady = true"
   />
   <div
-    v-else
+    v-if="!$cwa.admin.isEditing || !editorReady"
     ref="container"
     v-cwa-html="html"
     :class="proseClass"
@@ -28,7 +30,7 @@ const transformHtml = inject<(html?: string) => string>('transformHtml', html =>
 const html = computed<string>(() => transformHtml($cwa.resources.getResource(props.iri).value?.data?.html))
 const container = ref<null | HTMLElement>(null)
 const { vCwaHtml } = useCwaHtmlContent(container, html)
-const { resourceModel, disableEditor } = useHtmlField(toRef(props, 'iri'))
+const { resourceModel, disableEditor, editorReady } = useHtmlField(toRef(props, 'iri'))
 </script>
 
 <style>

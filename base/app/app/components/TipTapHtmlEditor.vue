@@ -154,6 +154,7 @@ const props = defineProps<{
   // on an empty line) is hidden when h1, h2 and bulletList are all hidden.
   config?: Partial<Record<EditorStyle, boolean>>
 }>()
+const emit = defineEmits<{ ready: [] }>()
 
 const show = (style: EditorStyle) => props.config?.[style] !== false
 
@@ -446,6 +447,11 @@ useCwaInlineEditor(props.model, editorElement, {
   label: props.label ?? 'Content',
   focus: () => editor.value?.commands.focus('end'),
 })
+
+const stopReady = watch(editor, () => {
+  stopReady()
+  nextTick(() => emit('ready'))
+}, { flush: 'post' })
 
 onMounted(() => {
   build()
