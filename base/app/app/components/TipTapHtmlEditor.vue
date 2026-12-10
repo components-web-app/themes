@@ -91,7 +91,10 @@
         </BubbleMenuButton>
       </floating-menu>
     </div>
-    <editor-content :editor="editor" />
+    <editor-content
+      :editor="editor"
+      data-cwa-edit-on-click
+    />
     <CwaUiLinkPopover
       v-if="linkAt"
       v-model:open="linkOpen"
@@ -288,6 +291,7 @@ function build(shared?: Shared, wantsFocus = false) {
     parseOptions,
     editorProps: {
       attributes: {
+        role: editable ? 'textbox' : 'presentation',
         class: props.editorClasses || '',
       },
     },
