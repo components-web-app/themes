@@ -4,9 +4,25 @@ import { useCwaResourceModel, useCwa } from '#imports'
 
 export const useHtmlField = (iriRef: Ref<string>) => {
   const $cwa = useCwa()
+  const stack = $cwa.admin.resourceStackManager
+  const publishedOf = new Map<string, string>()
+
+  // A draft and its live version count as one component, also just after the draft is published or deleted.
+  function componentOf(iri: string | undefined) {
+    if (!iri) {
+      return iri
+    }
+    const published = $cwa.resources.findPublishedComponentIri(iri).value
+    published && publishedOf.set(iri, published)
+    return published ?? publishedOf.get(iri) ?? iri
+  }
 
   const resourceModel = useCwaResourceModel<string>(iriRef, 'html')
-  const disableEditor = computed(() => !$cwa.admin.isEditing || $cwa.admin.resourceStackManager.currentIri.value !== iriRef.value)
+  const disableEditor = computed(() => {
+    const current = stack.currentIri.value
+    const sameComponent = componentOf(current) === componentOf(iriRef.value)
+    return !$cwa.admin.isEditing || (current !== iriRef.value && (stack.forcePublishedVersion.value === true || !sameComponent))
+  })
 
   // instantly update focus when the UI sze changes
   watch([disableEditor, resourceModel.model], async () => {
