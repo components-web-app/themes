@@ -39,8 +39,10 @@ class CheeseShopScaffold implements ScaffoldInterface
         'emmental' => ['Emmental', '£2.60 for 100g', 'Sweet and springy. Melts well.', 'Try it in a toastie.', 'A wedge of Emmental full of holes'],
         'gouda' => ['Gouda', '£2.50 for 100g', 'Smooth with a hint of caramel.', 'A good one to start a cheeseboard with.', 'A wheel of Gouda in yellow wax with a piece cut out'],
         'edam' => ['Edam', '£2.20 for 100g', 'Mild, and the one in red wax.', 'Children usually like it.', 'A ball of Edam in red wax with a piece cut out'],
+        'suluguni' => ['Suluguni', '£2.90 for 100g', 'Georgian, springy and a little salty.', 'Fry a slice until it’s golden.', 'A pale wheel of Suluguni with one slice cut'],
         'brie' => ['Brie', '£2.70 for 100g', 'Soft and buttery. Eat the rind too.', 'Take it out of the fridge an hour before.', 'A wheel of Brie with one slice cut'],
         'goats-cheese' => ['Goat’s cheese', '£3.20 for 100g', 'Fresh and lemony, rolled in ash.', 'Crumble it over a salad.', 'A log of goat’s cheese in ash, with a slice beside it'],
+        'imeretian' => ['Imeretian', '£2.60 for 100g', 'Georgian, fresh, white and mild.', 'Bake it inside bread to make khachapuri.', 'A white Imeretian cheese with basket marks, cut open'],
         'stilton' => ['Stilton', '£3.10 for 100g', 'Blue, crumbly and rich.', 'Good with pears and walnuts.', 'Half a Stilton showing its blue veins'],
     ];
 
@@ -95,7 +97,7 @@ class CheeseShopScaffold implements ScaffoldInterface
 
         $cwa->page('home', 'HomePageTemplate', layout: 'main', route: '/', routeName: 'home-page',
             configure: function (PageBuilder $p) use ($cwa, $banner, $columns) {
-                $p->title('The Cheese Shop')->metaDescription('Nine cheeses on the counter, cut to order.');
+                $p->title('The Cheese Shop')->metaDescription('Eleven cheeses on the counter, cut to order.');
                 $p->group('image', allow: [Image::class], max: 1, allowUi: [Image::class => ['ui' => ['CwaComponentImageUiBanner']]])->add($banner);
                 $p->group('heading', allow: [Title::class], max: 1)->add($this->content->title('Cheese, cut to order', 'Taste it before you buy it.'));
                 $p->group('buttons', allow: [NavigationLink::class], max: 2, allowUi: [NavigationLink::class => ['ui' => ['CwaComponentNavigationLinkUiButton']]])
