@@ -12,10 +12,12 @@ use App\DataFixtures\Theme\ThemeScaffold;
 use App\Entity\BlogArticleData;
 use App\Entity\Card;
 use App\Entity\Columns;
+use App\Entity\Component\Sign;
 use App\Entity\HtmlContent;
 use App\Entity\Image;
 use App\Entity\NavigationLink;
 use App\Entity\Price;
+use App\Entity\ProductData;
 use App\Entity\Question;
 use App\Entity\Title;
 use App\Form\OrderFormType;
@@ -29,17 +31,17 @@ use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 #[AsDecorator(ThemeScaffold::class)]
 class CheeseShopScaffold implements ScaffoldInterface
 {
-    // picture => name, its price and what it's like, what the picture shows
+    // picture => name, price, what it's like, a tip for its own page, what the picture shows
     private const array CHEESES = [
-        'cheddar' => ['Cheddar', '£2.80 for 100g. Firm and sharp, wrapped in cloth.', 'A wedge of Cheddar with a cloth rind'],
-        'parmesan' => ['Parmesan', '£3.60 for 100g. Grainy, salty and good for grating.', 'A rough wedge of Parmesan with two broken pieces'],
-        'red-leicester' => ['Red Leicester', '£2.40 for 100g. Mild, nutty and very orange.', 'A bright orange wedge of Red Leicester'],
-        'emmental' => ['Emmental', '£2.60 for 100g. Sweet and springy. Melts well.', 'A wedge of Emmental full of holes'],
-        'gouda' => ['Gouda', '£2.50 for 100g. Smooth with a hint of caramel.', 'A wheel of Gouda in yellow wax with a piece cut out'],
-        'edam' => ['Edam', '£2.20 for 100g. Mild, and the one in red wax.', 'A ball of Edam in red wax with a piece cut out'],
-        'brie' => ['Brie', '£2.70 for 100g. Soft and buttery. Eat the rind too.', 'A wheel of Brie with one slice cut'],
-        'goats-cheese' => ['Goat’s cheese', '£3.20 for 100g. Fresh and lemony, rolled in ash.', 'A log of goat’s cheese in ash, with a slice beside it'],
-        'stilton' => ['Stilton', '£3.10 for 100g. Blue, crumbly and rich.', 'Half a Stilton showing its blue veins'],
+        'cheddar' => ['Cheddar', '£2.80 for 100g', 'Firm and sharp, wrapped in cloth.', 'Good on its own, and better on toast.', 'A wedge of Cheddar with a cloth rind'],
+        'parmesan' => ['Parmesan', '£3.60 for 100g', 'Grainy, salty and good for grating.', 'Save the rind for soup.', 'A rough wedge of Parmesan with two broken pieces'],
+        'red-leicester' => ['Red Leicester', '£2.40 for 100g', 'Mild, nutty and very orange.', 'It makes a good sandwich.', 'A bright orange wedge of Red Leicester'],
+        'emmental' => ['Emmental', '£2.60 for 100g', 'Sweet and springy. Melts well.', 'Try it in a toastie.', 'A wedge of Emmental full of holes'],
+        'gouda' => ['Gouda', '£2.50 for 100g', 'Smooth with a hint of caramel.', 'A good one to start a cheeseboard with.', 'A wheel of Gouda in yellow wax with a piece cut out'],
+        'edam' => ['Edam', '£2.20 for 100g', 'Mild, and the one in red wax.', 'Children usually like it.', 'A ball of Edam in red wax with a piece cut out'],
+        'brie' => ['Brie', '£2.70 for 100g', 'Soft and buttery. Eat the rind too.', 'Take it out of the fridge an hour before.', 'A wheel of Brie with one slice cut'],
+        'goats-cheese' => ['Goat’s cheese', '£3.20 for 100g', 'Fresh and lemony, rolled in ash.', 'Crumble it over a salad.', 'A log of goat’s cheese in ash, with a slice beside it'],
+        'stilton' => ['Stilton', '£3.10 for 100g', 'Blue, crumbly and rich.', 'Good with pears and walnuts.', 'Half a Stilton showing its blue veins'],
     ];
 
     private const array ARTICLES = [
@@ -63,6 +65,7 @@ class CheeseShopScaffold implements ScaffoldInterface
 
         $this->home($cwa);
         $this->cheeses($cwa);
+        $this->products($cwa);
         $this->order($cwa);
         $this->blog($cwa);
 
@@ -85,7 +88,7 @@ class CheeseShopScaffold implements ScaffoldInterface
 
         $columns = new Columns();
         $builder = $cwa->component($columns)->uiClassNames('style:middle');
-        $builder->group('left')->add($this->content->image('goats-cheese.webp', self::CHEESES['goats-cheese'][2]));
+        $builder->group('left')->add($this->content->image('goats-cheese.webp', self::CHEESES['goats-cheese'][4]));
         $builder->group('right')
             ->add($this->content->text('<h2>Let us choose</h2><p>Tell us how many people are coming and what they like. We’ll cut a board for you to collect, with crackers and grapes.</p>'))
             ->add($this->content->button('Order a cheeseboard', 'order-page'));
@@ -99,7 +102,7 @@ class CheeseShopScaffold implements ScaffoldInterface
                     ->add($this->content->button('See the cheeses', 'cheeses-page'))
                     ->add($this->content->button('Order a cheeseboard', 'order-page', null, 'style:outline'));
                 $p->group('primary')
-                    ->add($this->content->section('On the counter', $this->cards(['stilton', 'red-leicester', 'brie'], 'cheeses-page'), 'All cheeses', 'cheeses-page', grid: true))
+                    ->add($this->content->section('On the counter', $this->cards(['stilton', 'red-leicester', 'brie']), 'All cheeses', 'cheeses-page', grid: true))
                     ->add($columns)
                     ->add($this->content->section('Blog', [$this->latestArticles($cwa)], 'All articles', 'blog-page'));
             }
@@ -108,16 +111,37 @@ class CheeseShopScaffold implements ScaffoldInterface
 
     private function cheeses(CwaFixtureBuilder $cwa): void
     {
-        $cwa->page('cheeses', 'PrimaryPageTemplate', layout: 'main', route: '/cheeses', routeName: 'cheeses-page',
-            configure: function (PageBuilder $p) {
+        $cwa->page('cheeses', 'CheeseListPageTemplate', layout: 'main', route: '/cheeses', routeName: 'cheeses-page',
+            configure: function (PageBuilder $p) use ($cwa) {
                 $p->title('Cheeses')->metaDescription('What’s on the counter, and what it costs.');
                 $p->group('heading', allow: [Title::class], max: 1)->add($this->content->title('Cheeses', 'Ask for as much or as little as you like.'));
-                $p->group('primary')
-                    ->add($this->content->section('Hard', $this->cards(['cheddar', 'parmesan', 'red-leicester']), grid: true))
-                    ->add($this->content->section('Smooth', $this->cards(['emmental', 'gouda', 'edam']), grid: true))
-                    ->add($this->content->section('Soft and blue', $this->cards(['brie', 'goats-cheese', 'stilton']), grid: true));
+                $p->group('signs', allow: [Sign::class])->add($this->sign($cwa, 'Cheese, cut to order'));
+                $cards = $p->group('cheeses', allow: [Card::class]);
+                foreach ($this->cards(array_keys(self::CHEESES)) as $card) {
+                    $cards->add($card);
+                }
             }
         );
+    }
+
+    private function products(CwaFixtureBuilder $cwa): void
+    {
+        $cwa->page('product-template', 'ProductPageTemplate', layout: 'main', isTemplate: true,
+            configure: function (PageBuilder $p) {
+                $p->group('photo', allow: [Image::class], max: 1)->pageDataPosition(ProductData::class, 'photo');
+                $p->group('signs', allow: [Sign::class], max: 1)->pageDataPosition(ProductData::class, 'sign');
+            }
+        );
+
+        foreach (self::CHEESES as $slug => [$name, $price, $line, $tip, $alt]) {
+            $product = new ProductData();
+            $product->setTitle($name);
+            $product->setMetaDescription("$line $tip");
+            $product->description = "$line $tip";
+            $product->photo = $this->content->image("$slug.webp", $alt);
+            $product->sign = $this->sign($cwa, $price, 'style:ticket');
+            $cwa->pageData($product, template: 'product-template', route: "/cheeses/$slug", routeName: "cheese-$slug");
+        }
     }
 
     private function order(CwaFixtureBuilder $cwa): void
@@ -166,7 +190,7 @@ class CheeseShopScaffold implements ScaffoldInterface
         foreach (self::ARTICLES as [$date, $slug, $title, $cheese, $html]) {
             $article = new BlogArticleData();
             $article->setTitle($title);
-            $article->image = $this->content->image("$cheese.webp", self::CHEESES[$cheese][2]);
+            $article->image = $this->content->image("$cheese.webp", self::CHEESES[$cheese][4]);
             $article->htmlContent = $this->content->text($html);
 
             // The builder sets createdAt to now; this runs after that, and only for an article this load created.
@@ -176,13 +200,28 @@ class CheeseShopScaffold implements ScaffoldInterface
     }
 
     /**
+     * Each links to its cheese's page.
+     *
      * @param list<string> $cheeses
      *
      * @return list<Card>
      */
-    private function cards(array $cheeses, ?string $routeName = null): array
+    private function cards(array $cheeses): array
     {
-        return array_map(fn (string $cheese) => $this->content->card(self::CHEESES[$cheese][0], self::CHEESES[$cheese][1], $routeName, "$cheese.webp", self::CHEESES[$cheese][2]), $cheeses);
+        return array_map(function (string $cheese): Card {
+            [$name, $price, $line, , $alt] = self::CHEESES[$cheese];
+
+            return $this->content->card($name, "$price. $line", "cheese-$cheese", "$cheese.webp", $alt);
+        }, $cheeses);
+    }
+
+    private function sign(CwaFixtureBuilder $cwa, string $text, string ...$styles): Sign
+    {
+        $sign = new Sign();
+        $sign->text = $text;
+        $sign->uiClassNames = $styles ?: null;
+
+        return $cwa->publish($sign);
     }
 
     private function price(CwaFixtureBuilder $cwa, string $name, string $amount, string $note, string ...$styles): AbstractComponent

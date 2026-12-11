@@ -1,0 +1,47 @@
+@layer components {
+  /*
+   * The Sign: a painted board, with a chalkboard and a price ticket as its styles.
+   * It hangs from a nail: ::before is the cord and its eyelets, ::after the nail. The top margin is their room.
+   */
+  .c-sign {
+    --hang: 2.875rem; --cord: #2a2622; --cord-width: 1.5px;
+    --eyelet: radial-gradient(circle, #e6c878 0 1.75px, #8a6a2a 2px 3.25px, transparent 3.75px);
+    position: relative; flex-basis: auto; width: fit-content; max-width: 100%; margin: calc(var(--hang) + 0.25rem) auto 0; padding: 0.875rem clamp(1.5rem, 4vw, 2.75rem) 1rem;
+    border: 6px solid #1f4d3a; border-radius: 0.625rem; background: #fbf4e2; color: #1f4d3a;
+    font-family: var(--font-display); font-size: clamp(1.625rem, 3.6vw, 2.25rem); line-height: 1.2; text-align: center; overflow-wrap: break-word;
+    box-shadow: 0 18px 36px -16px #0008; rotate: -1deg;
+  }
+  .c-sign::before, .c-sign::after { content: ''; position: absolute; pointer-events: none; }
+  /* A line from each eyelet, 6px in from this box's bottom corners, up to the nail. */
+  .c-sign::before {
+    --line: transparent calc(50% - var(--cord-width) / 2 - 0.5px), var(--cord) calc(50% - var(--cord-width) / 2), var(--cord) calc(50% + var(--cord-width) / 2), transparent calc(50% + var(--cord-width) / 2 + 0.5px);
+    left: 14%; right: 14%; bottom: calc(100% - 14px); height: calc(var(--hang) + 14px);
+    background:
+      var(--eyelet) left bottom / 12px 12px no-repeat,
+      var(--eyelet) right bottom / 12px 12px no-repeat,
+      linear-gradient(to top left, var(--line)) left 6px top / calc(50% - 6px) calc(100% - 6px) no-repeat,
+      linear-gradient(to top right, var(--line)) right 6px top / calc(50% - 6px) calc(100% - 6px) no-repeat;
+  }
+  .c-sign::after {
+    left: calc(50% - 5px); top: calc(-1 * var(--hang) - 5px); width: 10px; height: 10px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e4ded2, #8a8378 45%, #3f3a33 75%); box-shadow: 0 2px 2px -1px #0007;
+  }
+
+  /* On jute twine, screwed to the frame. */
+  .c-sign-chalk {
+    --cord: #b8925f; --cord-width: 3px;
+    --eyelet: radial-gradient(circle, #aaa398 0 2px, #4a4640 2.25px 3.25px, transparent 3.75px);
+    border-color: #8a5a35; background: #2b322d; color: #f4f0e6;
+    font-family: var(--font-chalk); font-size: clamp(1.875rem, 4.2vw, 2.75rem); letter-spacing: 0.02em; text-shadow: 0 0 1px #fff9, 0 0 6px #fff3;
+    rotate: 1deg;
+  }
+
+  /* On one string, through a punched hole. */
+  .c-sign-ticket { --cord: #9b3b2f; padding-top: 1.5rem; border: 0; border-radius: 0; background: #f4c95d; color: #261f17; rotate: -2deg; }
+  .c-sign-ticket::before {
+    left: calc(50% - 7px); right: calc(50% - 7px); bottom: calc(100% - 20px); height: calc(var(--hang) + 20px);
+    background:
+      linear-gradient(var(--cord), var(--cord)) center top / var(--cord-width) calc(100% - 7px) no-repeat,
+      radial-gradient(circle, var(--ui-bg) 0 4px, #0003 4.25px 5px, transparent 5.5px) center bottom / 14px 14px no-repeat;
+  }
+}

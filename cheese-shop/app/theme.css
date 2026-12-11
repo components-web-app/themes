@@ -1,9 +1,12 @@
 @import "./css/shell.css";
 @import "./css/content.css";
+@import "./css/sign.css";
+@import "./css/product.css";
 
 @theme {
   --font-sans: 'Figtree', system-ui, sans-serif;
   --font-display: 'DM Serif Display', Georgia, serif;
+  --font-chalk: 'Caveat Brush', 'Comic Sans MS', cursive;
 }
 
 @layer base {
