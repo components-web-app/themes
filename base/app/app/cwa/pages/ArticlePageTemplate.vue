@@ -61,6 +61,7 @@
 <script setup lang="ts">
 import { computed, provide } from 'vue'
 import type { IriProp } from '#cwa/composables/cwa-resource'
+import { sanitiseHtml } from '#cwa/directives/sanitise-html'
 import { addHeadingIds, defineCwaConfig, listHeadings, useCwa } from '#imports'
 
 defineCwaConfig({ name: 'Article' })
@@ -73,8 +74,10 @@ const headings = computed(() => {
   if (!published) {
     return []
   }
-  const shown = $cwa.resources.findDraftComponentIri(published).value ?? published
-  return listHeadings($cwa.resources.getResource(shown).value?.data?.html).filter(heading => heading.text)
+  // Outside edit mode an admin sees the live text too, not its draft.
+  const shown = ($cwa.admin.isEditing && $cwa.resources.findDraftComponentIri(published).value) || published
+  // Cleaned as HtmlField does, so both give a heading the same id.
+  return listHeadings(sanitiseHtml($cwa.resources.getResource(shown).value?.data?.html ?? '')).filter(heading => heading.text)
 })
 provide('transformHtml', addHeadingIds)
 </script>

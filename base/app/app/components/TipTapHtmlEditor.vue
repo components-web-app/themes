@@ -130,6 +130,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import * as Y from 'yjs'
 import BubbleMenuButton from './TipTap/BubbleMenuButton.vue'
 import { applyRemoteContent, sameContent } from '../tiptap/co-editing'
+import { HeadingId } from '../tiptap/heading-id'
 import { createCursorChannel, YRemoteCursors } from '../tiptap/y-cursors'
 import { ANSWER_MS, acquireYSession } from '../tiptap/y-session'
 import { htmlEdit } from '../tiptap/y-seed'
@@ -212,6 +213,7 @@ function extensions(shared?: Shared) {
       link: false,
       ...(shared ? { undoRedo: false as const } : {}),
     }),
+    HeadingId,
     Placeholder.configure({
       placeholder: 'Write something …',
       emptyEditorClass: 'is-editor-empty text-inherit opacity-50',
