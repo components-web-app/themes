@@ -192,6 +192,7 @@ class CheeseShopScaffold implements ScaffoldInterface
         foreach (self::ARTICLES as [$date, $slug, $title, $cheese, $html]) {
             $article = new BlogArticleData();
             $article->setTitle($title);
+            $article->setMetaDescription($this->content->summary($html));
             $article->image = $this->content->image("$cheese.webp", self::CHEESES[$cheese][4]);
             $article->htmlContent = $this->content->text($html);
 

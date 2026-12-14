@@ -37,6 +37,14 @@ class Content
         return $this->cwa->publish($text);
     }
 
+    /** The first paragraph of some HTML as plain text, e.g. for an article's meta description. */
+    public function summary(string $html): string
+    {
+        preg_match('~<p>(.*?)</p>~s', $html, $first);
+
+        return trim(html_entity_decode(strip_tags($first[1] ?? $html), ENT_QUOTES | ENT_HTML5));
+    }
+
     public function image(string $asset, string $alt): Image
     {
         $image = new Image();

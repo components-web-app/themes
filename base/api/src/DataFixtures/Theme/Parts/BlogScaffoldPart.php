@@ -61,6 +61,7 @@ class BlogScaffoldPart implements ScaffoldPartInterface
             }
             $article = new BlogArticleData();
             $article->setTitle($title);
+            $article->setMetaDescription($this->content->summary($html));
             $article->image = $this->content->image("glass-$index.webp", $alt);
             $article->htmlContent = $this->content->text($html);
 
