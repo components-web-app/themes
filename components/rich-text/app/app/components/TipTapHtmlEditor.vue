@@ -9,6 +9,7 @@
       class="contents"
     >
       <bubble-menu
+        v-if="!noMenu"
         class="bg-stone-700 text-stone-100 rounded overflow-hidden text-sm"
         style="z-index: 760"
         :append-to="appendToBody"
@@ -29,6 +30,12 @@
           v-bind="buttonBubbleMenuProps('toggleHeading', 'heading', [{ level: 2 }])"
         >
           H2
+        </BubbleMenuButton>
+        <BubbleMenuButton
+          v-if="show('blockquote')"
+          v-bind="buttonBubbleMenuProps('toggleBlockquote', 'blockquote')"
+        >
+          Blockquote
         </BubbleMenuButton>
         <BubbleMenuButton
           v-if="show('bold')"
@@ -71,7 +78,7 @@
       </bubble-menu>
 
       <floating-menu
-        v-if="show('h1') || show('h2') || show('bulletList')"
+        v-if="!noMenu && (show('h1') || show('h2') || show('bulletList') || show('orderedList') || show('blockquote'))"
         class="floating-menu bg-stone-200 text-stone-700 rounded overflow-hidden"
         style="z-index: 760"
         :append-to="appendToBody"
@@ -98,6 +105,18 @@
           v-bind="buttonBubbleMenuProps('toggleBulletList', 'bulletList')"
         >
           Bullet List
+        </BubbleMenuButton>
+        <BubbleMenuButton
+          v-if="show('orderedList')"
+          v-bind="buttonBubbleMenuProps('toggleOrderedList', 'orderedList')"
+        >
+          Numbered List
+        </BubbleMenuButton>
+        <BubbleMenuButton
+          v-if="show('blockquote')"
+          v-bind="buttonBubbleMenuProps('toggleBlockquote', 'blockquote')"
+        >
+          Blockquote
         </BubbleMenuButton>
       </floating-menu>
     </div>
@@ -143,7 +162,7 @@ import {
 } from '@tiptap/vue-3'
 import { BubbleMenu, FloatingMenu } from '@tiptap/vue-3/menus'
 import { getSchema } from '@tiptap/core'
-import type { ChainedCommands, Editor as CoreEditor } from '@tiptap/core'
+import type { ChainedCommands, Editor as CoreEditor, Extensions } from '@tiptap/core'
 import type { Transaction } from '@tiptap/pm/state'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import * as Y from 'yjs'
@@ -161,7 +180,9 @@ import { useCwa, useCwaInlineEditor, useCwaRealtime } from '#imports'
 import type { useCwaResourceModel } from '#imports'
 
 // The menu buttons. Hiding one only removes it from the menus: the extension stays registered (pastes, shortcuts).
-type EditorStyle = 'h1' | 'h2' | 'bold' | 'italic' | 'underline' | 'link' | 'language' | 'bulletList'
+type EditorStyle = 'h1' | 'h2' | 'bold' | 'italic' | 'underline' | 'link' | 'language' | 'bulletList' | 'orderedList' | 'blockquote'
+// Hidden unless a site's config sets them to `true`, so existing sites' menus stay as they were.
+const OPT_IN: EditorStyle[] = ['orderedList', 'blockquote']
 
 const props = defineProps<{
   model: ReturnType<typeof useCwaResourceModel<string>>
@@ -170,14 +191,20 @@ const props = defineProps<{
   disabled?: boolean
   editorClasses?: string
   label?: string
-  // Every button shows by default. Set a style to `false` to hide its button, for
-  // example `:config="{ h1: false, bulletList: false }"`. The floating menu (shown
-  // on an empty line) is hidden when h1, h2 and bulletList are all hidden.
+  // Every button but orderedList and blockquote shows by default. Set a style to `false` to hide its button, or
+  // `true` to show an opt-in one, for example `:config="{ h1: false, orderedList: true }"`. The floating menu
+  // (shown on an empty line) is hidden when none of its buttons (h1, h2, the lists, blockquote) shows.
   config?: Partial<Record<EditorStyle, boolean>>
+  // Hides both menus, for a plain text box such as a call to action. Keyboard shortcuts still apply.
+  noMenu?: boolean
+  // A site's own TipTap extensions, added after the editor's, for example to keep markup an older editor stored.
+  extensions?: Extensions
+  // Rewrites the editor's HTML before it's saved. The editor must read the result back as the same document.
+  toStoredHtml?: (html: string) => string
 }>()
 const emit = defineEmits<{ ready: [] }>()
 
-const show = (style: EditorStyle) => props.config?.[style] !== false
+const show = (style: EditorStyle) => OPT_IN.includes(style) ? props.config?.[style] === true : props.config?.[style] !== false
 
 // Render the menus at the top level so they escape the editor's stacking context and clear the CWA
 // page overlay. `document` isn't available in the template expression scope, so define it here.
@@ -225,7 +252,7 @@ on(event, ({ clientId, name, colour, data }) => {
   session.value?.sync.receive(clientId, data)
 })
 
-function extensions(shared?: Shared) {
+function editorExtensions(shared?: Shared) {
   return [
     StarterKit.configure({
       // TipTap v3 StarterKit includes Link by default — disable it here and
@@ -245,10 +272,11 @@ function extensions(shared?: Shared) {
       HTMLAttributes: { target: null },
     }),
     ...(shared ? [Collaboration.configure({ document: shared.doc }), YRemoteCursors.configure({ channel: shared.channel })] : []),
+    ...(props.extensions ?? []),
   ]
 }
 
-const schema = getSchema(extensions())
+const schema = getSchema(editorExtensions())
 
 function storedHtml(iri = props.iri): string | null | undefined {
   return $cwa.resources.getResource(iri).value?.data?.[props.field]
@@ -259,7 +287,8 @@ function draftDeleted() {
 }
 
 function save(current: CoreEditor) {
-  const value = current.isEmpty ? null : current.getHTML()
+  const output = current.getHTML()
+  const value = current.isEmpty ? null : (props.toStoredHtml ? props.toStoredHtml(output) : output)
   const saves = session.value?.saves
   saves?.push(value)
   saves?.splice(0, saves.length - OWN_SAVES)
@@ -326,7 +355,7 @@ function build(shared?: Shared, wantsFocus = false) {
         class: props.editorClasses || '',
       },
     },
-    extensions: extensions(shared),
+    extensions: editorExtensions(shared),
     onCreate: ({ editor: created }) => {
       rendered = true
       if (focus && !focusTaken()) {
