@@ -38,3 +38,12 @@ There are no migrations here. `cwa add` generates one from the entities, so it f
 ## The text editor
 
 `base` has the TipTap editor with co-editing (`base/app/app/components/TipTapHtmlEditor.vue`, `base/app/app/tiptap/`), `HtmlField` and the `HtmlContent` entity. Sites made from a template older than this repository have their own copy in `app/app/`: take editor fixes from here, the component and the `tiptap/` folder together.
+
+`TipTapHtmlEditor`'s props let a site keep one identical copy:
+
+- `config`: hides a menu button (`{ h1: false }`) or shows an opt-in one (`{ orderedList: true, blockquote: true }`).
+- `no-menu`: no menus, for a plain text box such as a call to action. Keyboard shortcuts still apply.
+- `extensions`: the site's own TipTap extensions, added after the editor's, for example to keep markup an older editor stored.
+- `to-stored-html`: rewrites the editor's HTML before it's saved; the editor must read the result back as the same document.
+
+Keep a site's own extensions in their own file under `app/app/tiptap/`, so the editor's files can be replaced from here.
