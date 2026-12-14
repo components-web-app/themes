@@ -1,0 +1,5 @@
+{
+  "name": "collection",
+  "description": "A list of pages, such as blog articles, with search and pages of results",
+  "module": "2.0.0-alpha.55"
+}

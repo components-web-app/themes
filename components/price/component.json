@@ -1,0 +1,5 @@
+{
+  "name": "price",
+  "description": "What something costs, and a note about it",
+  "module": "2.0.0-alpha.55"
+}

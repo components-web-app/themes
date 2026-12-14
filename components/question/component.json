@@ -1,0 +1,8 @@
+{
+  "name": "question",
+  "description": "A question that opens to show its answer",
+  "needs": [
+    "rich-text"
+  ],
+  "module": "2.0.0-alpha.55"
+}

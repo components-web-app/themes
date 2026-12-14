@@ -2,7 +2,7 @@
   "name": "playground",
   "description": "The dark CWA playground look",
   "needs": [
-    "base"
+    "essentials"
   ],
   "module": "2.0.0-alpha.55"
 }

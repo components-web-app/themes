@@ -110,7 +110,7 @@
 import { toRef } from 'vue'
 import type { IriProp } from '#cwa/composables/cwa-resource'
 import { defineCwaConfig, useCwaForm, useCwaFormInput, useCwaResource } from '#imports'
-import { checkIcon, useFormSend } from '#layers/base/app/cwa/components/Form/_parts/use-form-send'
+import { checkIcon, useFormSend } from '#layers/components/app/cwa/components/Form/_parts/use-form-send'
 
 defineCwaConfig({ name: 'Order Form' })
 

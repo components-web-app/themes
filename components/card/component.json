@@ -1,0 +1,6 @@
+{
+  "name": "card",
+  "description": "A title and a line of text, with a picture and a link if you want them",
+  "module": "2.0.0-alpha.55",
+  "bundle": "2.0.0-alpha.68"
+}

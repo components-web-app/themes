@@ -1,0 +1,5 @@
+{
+  "name": "video",
+  "description": "A YouTube or Vimeo video, with a picture until it plays",
+  "module": "2.0.0-alpha.55"
+}

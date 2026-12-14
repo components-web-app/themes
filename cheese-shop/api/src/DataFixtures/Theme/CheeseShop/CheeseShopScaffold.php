@@ -104,7 +104,7 @@ class CheeseShopScaffold implements ScaffoldInterface
                     ->add($this->content->button('See the cheeses', 'cheeses-page'))
                     ->add($this->content->button('Order a cheeseboard', 'order-page', null, 'style:outline'));
                 $p->group('primary')
-                    ->add($this->content->section('On the counter', $this->cards(['stilton', 'red-leicester', 'brie']), 'All cheeses', 'cheeses-page', grid: true))
+                    ->add($this->content->section('On the counter', $this->cards($cwa, ['stilton', 'red-leicester', 'brie']), 'All cheeses', 'cheeses-page', grid: true))
                     ->add($columns)
                     ->add($this->content->section('Blog', [$this->latestArticles($cwa)], 'All articles', 'blog-page'));
             }
@@ -119,7 +119,7 @@ class CheeseShopScaffold implements ScaffoldInterface
                 $p->group('heading', allow: [Title::class], max: 1)->add($this->content->title('Cheeses', 'Ask for as much or as little as you like.'));
                 $p->group('signs', allow: [Sign::class])->add($this->sign($cwa, 'Cheese, cut to order'));
                 $cards = $p->group('cheeses', allow: [Card::class]);
-                foreach ($this->cards(array_keys(self::CHEESES)) as $card) {
+                foreach ($this->cards($cwa, array_keys(self::CHEESES)) as $card) {
                     $cards->add($card);
                 }
             }
@@ -209,12 +209,18 @@ class CheeseShopScaffold implements ScaffoldInterface
      *
      * @return list<Card>
      */
-    private function cards(array $cheeses): array
+    private function cards(CwaFixtureBuilder $cwa, array $cheeses): array
     {
-        return array_map(function (string $cheese): Card {
+        return array_map(function (string $cheese) use ($cwa): Card {
             [$name, $price, $line, , $alt] = self::CHEESES[$cheese];
+            $card = new Card();
+            $card->title = $name;
+            $card->text = "$price. $line";
+            $card->file = $this->content->file("$cheese.webp");
+            $card->alt = $alt;
+            $cwa->component($card)->linkRoute('route', "cheese-$cheese");
 
-            return $this->content->card($name, "$price. $line", "cheese-$cheese", "$cheese.webp", $alt);
+            return $cwa->publish($card);
         }, $cheeses);
     }
 
