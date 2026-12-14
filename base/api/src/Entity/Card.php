@@ -6,12 +6,12 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Utility\LinkTrait;
-use App\Validator\UploadedImage;
 use Doctrine\ORM\Mapping as ORM;
 use Silverback\ApiComponentsBundle\Annotation as Silverback;
 use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
 use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
 use Silverback\ApiComponentsBundle\Entity\Utility\UploadableTrait;
+use Silverback\ApiComponentsBundle\Validator\Constraints\UploadedImage;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -36,6 +36,6 @@ class Card extends AbstractComponent
     public ?string $alt = null;
 
     #[Silverback\UploadableField(adapter: 'gcloud', urlGenerator: 'public', imagineFilters: ['thumbnail', 'general', 'large'])]
-    #[UploadedImage]
+    #[UploadedImage(maxSize: '20M')]
     public ?File $file = null;
 }
