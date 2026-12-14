@@ -58,6 +58,16 @@
         >
           Link
         </button>
+        <button
+          v-if="show('language')"
+          class="px-1.5 py-1 content-center items-center aria-expanded:shadow-[inset_0_-2px_0_currentColor]"
+          :class="[editor.isActive('language') ? 'bg-black text-white' : null]"
+          aria-haspopup="dialog"
+          :aria-expanded="languageOpen ? 'true' : 'false'"
+          @click="showLanguageManager"
+        >
+          Language
+        </button>
       </bubble-menu>
 
       <floating-menu
@@ -104,6 +114,15 @@
       @apply="applyLink"
       @remove="removeLink"
     />
+    <CwaUiLanguagePopover
+      v-if="languageAt"
+      v-model:open="languageOpen"
+      :at="languageAt"
+      :lang="languageLang"
+      :dir="languageDir"
+      @apply="applyLanguage"
+      @remove="removeLanguage"
+    />
     <CwaUiRemoteChangeConflict
       v-if="remoteChange"
       :change="remoteChange"
@@ -131,6 +150,7 @@ import * as Y from 'yjs'
 import BubbleMenuButton from './TipTap/BubbleMenuButton.vue'
 import { applyRemoteContent, sameContent } from '../tiptap/co-editing'
 import { HeadingId } from '../tiptap/heading-id'
+import { Language } from '../tiptap/language'
 import { createCursorChannel, YRemoteCursors } from '../tiptap/y-cursors'
 import { ANSWER_MS, acquireYSession } from '../tiptap/y-session'
 import { htmlEdit } from '../tiptap/y-seed'
@@ -141,7 +161,7 @@ import { useCwa, useCwaInlineEditor, useCwaRealtime } from '#imports'
 import type { useCwaResourceModel } from '#imports'
 
 // The menu buttons. Hiding one only removes it from the menus: the extension stays registered (pastes, shortcuts).
-type EditorStyle = 'h1' | 'h2' | 'bold' | 'italic' | 'underline' | 'link' | 'bulletList'
+type EditorStyle = 'h1' | 'h2' | 'bold' | 'italic' | 'underline' | 'link' | 'language' | 'bulletList'
 
 const props = defineProps<{
   model: ReturnType<typeof useCwaResourceModel<string>>
@@ -214,6 +234,7 @@ function extensions(shared?: Shared) {
       ...(shared ? { undoRedo: false as const } : {}),
     }),
     HeadingId,
+    Language,
     Placeholder.configure({
       placeholder: 'Write something …',
       emptyEditorClass: 'is-editor-empty text-inherit opacity-50',
@@ -548,6 +569,34 @@ function removeLink() {
 }
 
 watch(linkOpen, (open) => {
+  !open && editor.value?.commands.focus()
+})
+
+// Marks a passage's language, so a screen reader reads it in that language (WCAG 3.1.2).
+const languageAt = ref<{ x: number, y: number }>()
+const languageOpen = ref(false)
+const languageLang = ref<string | null>(null)
+const languageDir = ref<string | null>(null)
+
+function showLanguageManager(event: MouseEvent) {
+  if (!editor.value) return
+  const { lang, dir } = editor.value.getAttributes('language')
+  const { left, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  languageLang.value = lang ?? null
+  languageDir.value = dir ?? null
+  languageAt.value = { x: left, y: bottom }
+  languageOpen.value = true
+}
+
+function applyLanguage({ lang, dir }: { lang: string, dir?: 'ltr' | 'rtl' }) {
+  editor.value?.chain().focus().extendMarkRange('language').setLanguage({ lang, dir: dir ?? null }).run()
+}
+
+function removeLanguage() {
+  editor.value?.chain().focus().extendMarkRange('language').unsetLanguage().run()
+}
+
+watch(languageOpen, (open) => {
   !open && editor.value?.commands.focus()
 })
 

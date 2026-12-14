@@ -1,14 +1,12 @@
 <!-- A component's single-line text: edited on the page by an admin, plain text for visitors. -->
 <template>
-  <LazyCwaUiInlineEdit
-    v-if="$cwa.admin.isEditing"
+  <CwaUiInlineText
     :model="model"
     :label="label"
     :placeholder="placeholder"
-  />
-  <template v-else>
+  >
     {{ $cwa.resources.getResource(iri).value?.data?.[field] }}
-  </template>
+  </CwaUiInlineText>
 </template>
 
 <script setup lang="ts">
