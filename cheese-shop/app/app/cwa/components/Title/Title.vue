@@ -1,34 +1,38 @@
-<!-- base's Title, with the shop's own styles. -->
+<!-- The Title component, with the shop's own styles. -->
 <template>
   <div>
     <component
       :is="tag"
       class="c-title"
     >
-      <InlineText
-        :iri="iri"
-        field="title"
+      <CwaUiInlineText
+        :model="models.title"
         label="Title"
         placeholder="Add a title"
-      />
+      >
+        {{ resource?.data?.title }}
+      </CwaUiInlineText>
     </component>
     <p
       v-if="resource?.data?.intro || $cwa.admin.isEditing"
       class="c-intro"
     >
-      <InlineText
-        :iri="iri"
-        field="intro"
+      <CwaUiInlineText
+        :model="models.intro"
         label="Intro"
         placeholder="Add an intro"
-      />
+      >
+        {{ resource?.data?.intro }}
+      </CwaUiInlineText>
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
+import { inject, toRef } from 'vue'
+import type { Ref } from 'vue'
 import type { IriProp } from '#cwa/composables/cwa-resource'
-import { useCwaComponent, defineCwaConfig, useHeadingTag } from '#imports'
+import { defineCwaConfig, useCwaComponent, useCwaResourceModel } from '#imports'
 
 defineCwaConfig({
   name: 'Title',
@@ -36,7 +40,7 @@ defineCwaConfig({
   icon: 'heading',
   group: 'Text',
   allowMultiple: false,
-  // Added to base's styles.
+  // In place of the Title component's styles.
   styles: {
     label: { label: 'Cheese label', classes: 'c-look-label' },
     ticket: { label: 'Price ticket', classes: 'c-look-ticket' },
@@ -45,6 +49,13 @@ defineCwaConfig({
 
 const props = defineProps<IriProp>()
 const { resource, exposeMeta, $cwa } = useCwaComponent(props)
-const tag = useHeadingTag()
+// The level a Section or page heading sets: h2 unless one says otherwise.
+const tag = toRef(inject<Ref<string> | string>('headingTag', 'h2'))
+const iri = toRef(props, 'iri')
+// The editor while editing, else the text: CwaUiInlineText shows the slot to visitors.
+const models = {
+  title: useCwaResourceModel<string>(iri, 'title'),
+  intro: useCwaResourceModel<string>(iri, 'intro'),
+}
 defineExpose(exposeMeta)
 </script>

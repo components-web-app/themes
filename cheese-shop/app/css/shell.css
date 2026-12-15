@@ -30,7 +30,7 @@
   .c-footer :focus-visible { outline-color: #f4c95d; }
 }
 
-/* In utilities, as base's prose colours are. */
+/* In utilities, as the default prose colours are. */
 @layer utilities {
   .c-footer .prose.prose { --tw-prose-body: #e9e0cc; --tw-prose-headings: #fff; --tw-prose-links: #f4c95d; --tw-prose-bold: #fff; font-size: 1rem; }
   .c-footer .prose.prose h2 { margin-block: 0 0.5rem; font-size: 1.375rem; }

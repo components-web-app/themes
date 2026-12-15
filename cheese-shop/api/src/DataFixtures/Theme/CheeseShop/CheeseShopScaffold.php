@@ -7,8 +7,6 @@ namespace App\DataFixtures\Theme\CheeseShop;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\IriConverterInterface;
 use App\DataFixtures\ScaffoldInterface;
-use App\DataFixtures\Theme\Content;
-use App\DataFixtures\Theme\ThemeScaffold;
 use App\Entity\BlogArticleData;
 use App\Entity\Card;
 use App\Entity\Columns;
@@ -25,10 +23,8 @@ use Silverback\ApiComponentsBundle\Entity\Component\Collection;
 use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
 use Silverback\ApiComponentsBundle\Fixture\Builder\PageBuilder;
 use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
-use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 
-/** The shop's pages, in place of base's example pages. */
-#[AsDecorator(ThemeScaffold::class)]
+/** The shop's pages, in place of the template's starter home page. */
 class CheeseShopScaffold implements ScaffoldInterface
 {
     // picture => name, price, what it's like, a tip for its own page, what the picture shows

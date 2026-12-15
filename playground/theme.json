@@ -1,8 +1,25 @@
 {
   "name": "playground",
-  "description": "The dark CWA playground look",
-  "needs": [
-    "essentials"
+  "description": "Every component on example pages, with a dark look",
+  "components": [
+    "card",
+    "collection",
+    "columns",
+    "form",
+    "html-content",
+    "image",
+    "navigation-link",
+    "pages",
+    "price",
+    "question",
+    "quote",
+    "rich-text",
+    "section",
+    "title",
+    "video"
   ],
-  "module": "2.0.0-alpha.55"
+  "module": "2.0.0-alpha.55",
+  "packages": {
+    "@tailwindcss/typography": "^0.5.20"
+  }
 }

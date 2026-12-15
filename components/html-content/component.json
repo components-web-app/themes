@@ -1,0 +1,8 @@
+{
+  "name": "html-content",
+  "description": "Text with headings, links and lists",
+  "needs": [
+    "rich-text"
+  ],
+  "module": "2.0.0-alpha.55"
+}

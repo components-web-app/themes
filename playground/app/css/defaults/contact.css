@@ -1,0 +1,4 @@
+@layer components {
+  .c-form { --ui-border-accented: var(--ui-color-neutral-500); padding: 1.5rem; border-radius: calc(var(--ui-radius) * 2); background: var(--ui-bg-elevated); }
+  .c-form [data-slot='base']:not([role='checkbox'], [role='radio']) { min-width: 2.75rem; min-height: 2.875rem; }
+}

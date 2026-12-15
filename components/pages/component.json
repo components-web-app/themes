@@ -1,0 +1,9 @@
+{
+  "name": "pages",
+  "description": "Six page templates (home, primary, sidebar, article, and nested topic and sub-page) with page data for blog articles and nested pages",
+  "needs": [
+    "title",
+    "navigation-link"
+  ],
+  "module": "2.0.0-alpha.55"
+}

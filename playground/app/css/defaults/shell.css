@@ -1,0 +1,35 @@
+@layer base {
+  :where(header, main, footer) :where(a, summary):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 3px; }
+}
+
+@layer components {
+  .c-container { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .c-content { padding-block: 3rem; row-gap: 4rem; }
+
+  /* Any mix of components: each on its own row, except neighbouring buttons. */
+  .c-stack { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 1.5rem; }
+  .c-stack.c-content { row-gap: 4rem; }
+  .c-stack > * { flex: 0 0 100%; min-width: 0; }
+  .c-stack > [data-inline] { flex: none; }
+  .c-stack > [data-inline]:has(+ [data-inline]) { margin-inline-end: -0.75rem; }
+
+  .c-page-heading { padding-top: 3rem; }
+  .c-title { font-size: 1.875rem; line-height: 1.1; font-weight: 700; color: var(--ui-text-highlighted); overflow-wrap: break-word; text-wrap: balance; }
+  .c-page-heading .c-title { font-size: 2.25rem; }
+  .c-page-heading[data-size='large'] .c-title { font-size: clamp(2.75rem, 7vw, 3.75rem); }
+  .c-title-underlined .c-title::after { content: ''; display: block; width: 4rem; height: 0.25rem; margin-top: 0.75rem; background: var(--ui-primary); }
+  .c-intro { margin-top: 0.75rem; font-size: 1.125rem; }
+  .c-buttons { margin-top: 1.5rem; }
+
+  .c-nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; }
+  .c-nav-link:hover, .c-nav-link[data-active] { color: var(--ui-primary); }
+
+  .c-button {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.375rem;
+    border: 1px solid var(--ui-primary); border-radius: calc(var(--ui-radius) * 2);
+    background: var(--ui-primary); color: var(--ui-text-inverted); font-weight: 600;
+  }
+  .c-button:hover { background: color-mix(in oklab, var(--ui-primary) 85%, var(--ui-text-highlighted)); }
+  .c-button-outline { border-color: var(--ui-border-accented); background: transparent; color: var(--ui-text-highlighted); }
+  .c-button-outline:hover { border-color: currentcolor; background: transparent; }
+}

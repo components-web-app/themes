@@ -14,8 +14,9 @@
 </template>
 
 <script setup lang="ts">
-import { provideHeadingTag } from '#imports'
+import { computed, provide } from 'vue'
 
 const { size = 'compact' } = defineProps<{ size?: 'compact' | 'large' }>()
-provideHeadingTag(() => 'h1')
+// Headings in the page heading are h1.
+provide('headingTag', computed(() => 'h1'))
 </script>

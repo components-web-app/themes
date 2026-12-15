@@ -1,15 +1,22 @@
 {
   "name": "cheese-shop",
   "description": "A small shop, with its own pages, pictures and order form",
-  "needs": [
-    "essentials"
-  ],
   "components": [
     "card",
     "collection",
+    "columns",
     "form",
+    "html-content",
+    "image",
+    "navigation-link",
+    "pages",
     "price",
-    "question"
+    "question",
+    "section",
+    "title"
   ],
-  "module": "2.0.0-alpha.55"
+  "module": "2.0.0-alpha.55",
+  "packages": {
+    "@tailwindcss/typography": "^0.5.20"
+  }
 }

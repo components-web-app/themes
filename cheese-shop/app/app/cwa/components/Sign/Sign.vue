@@ -1,17 +1,19 @@
 <template>
   <p class="c-sign">
-    <InlineText
-      :iri="iri"
-      field="text"
+    <CwaUiInlineText
+      :model="models.text"
       label="Sign"
       placeholder="Type the sign"
-    />
+    >
+      {{ resource?.data?.text }}
+    </CwaUiInlineText>
   </p>
 </template>
 
 <script setup lang="ts">
+import { toRef } from 'vue'
 import type { IriProp } from '#cwa/composables/cwa-resource'
-import { defineCwaConfig, useCwaComponent } from '#imports'
+import { defineCwaConfig, useCwaComponent, useCwaResourceModel } from '#imports'
 
 defineCwaConfig({
   name: 'Sign',
@@ -26,6 +28,11 @@ defineCwaConfig({
 })
 
 const props = defineProps<IriProp>()
-const { exposeMeta } = useCwaComponent(props)
+const { resource, exposeMeta } = useCwaComponent(props)
+const iri = toRef(props, 'iri')
+// The editor while editing, else the text: CwaUiInlineText shows the slot to visitors.
+const models = {
+  text: useCwaResourceModel<string>(iri, 'text'),
+}
 defineExpose(exposeMeta)
 </script>
