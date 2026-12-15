@@ -98,9 +98,9 @@ class Content
         return $form;
     }
 
-    // A file in assets/. The upload copies it, so it's still there for the next load.
+    // A file in Theme/assets/. The upload copies it, so it's still there for the next load.
     public function file(string $asset): File
     {
-        return new File(__DIR__.'/assets/'.$asset);
+        return new File(__DIR__.'/../assets/'.$asset);
     }
 }
