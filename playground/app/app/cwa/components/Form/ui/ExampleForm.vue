@@ -279,8 +279,8 @@
 import { computed, toRef } from 'vue'
 import type { IriProp } from '#cwa/composables/cwa-resource'
 import { useCwaResource, useCwaForm, useCwaFormInput, useCwaFormRepeated, useCwaFormCollection, defineCwaConfig } from '#imports'
-import FormChildEntry from '../_parts/FormChildEntry.vue'
-import FormTextEntry from '../_parts/FormTextEntry.vue'
+import FormChildEntry from '#layers/components/app/cwa/components/Form/_parts/FormChildEntry.vue'
+import FormTextEntry from '#layers/components/app/cwa/components/Form/_parts/FormTextEntry.vue'
 import { useFormSend } from '#layers/components/app/cwa/components/Form/_parts/use-form-send'
 
 defineCwaConfig({
