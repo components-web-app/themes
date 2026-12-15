@@ -27,7 +27,7 @@ A site has components, and at most one theme. A component is code: an entity, it
 | `title` | A heading, with a line of text under it | |
 | `video` | A YouTube or Vimeo video, with a picture until it plays | |
 
-They need `@cwa/nuxt` 2.0.0-alpha.55. `section` and `navigation-link` need api-components-bundle 2.0.0-alpha.68, for its link fields.
+They need `@cwa/nuxt` 2.0.0-alpha.55. `card`, `section` and `navigation-link` need api-components-bundle 2.0.0-alpha.68, for its link fields.
 
 ## Add one
 
@@ -91,7 +91,7 @@ There are no migrations here. `cwa add` generates one from the entities, so it f
 
 The `rich-text` component has the TipTap editor with co-editing (`components/rich-text/app/app/components/TipTapHtmlEditor.vue`, `components/rich-text/app/app/tiptap/`) and `HtmlField`. Sites made from a template older than this repository have their own copy in `app/app/`: take editor fixes from here, the component and the `tiptap/` folder together.
 
-`TipTapHtmlEditor`'s props let a site keep one identical copy:
+`TipTapHtmlEditor`'s props let a site keep one identical copy. Set them on `HtmlField` too, which passes them to the editor, for example `<HtmlField :iri="iri" :config="{ orderedList: true }" />`:
 
 - `config`: hides a menu button (`{ h1: false }`) or shows an opt-in one (`{ orderedList: true, blockquote: true }`).
 - `no-menu`: no menus, for a plain text box such as a call to action. Keyboard shortcuts still apply.

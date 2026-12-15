@@ -1,6 +1,7 @@
 <template>
   <LazyTipTapHtmlEditor
     v-if="$cwa.admin.isEditing"
+    v-bind="$attrs"
     :model="resourceModel"
     :iri="iri"
     field="html"
@@ -23,6 +24,8 @@
 import { computed, inject, ref, toRef } from 'vue'
 import { useCwa, useCwaHtmlContent, useHtmlField } from '#imports'
 
+// Anything else, such as config, no-menu, extensions or to-stored-html, goes to the editor.
+defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{ iri: string, proseClass?: string }>(), { proseClass: 'prose max-w-none' })
 const $cwa = useCwa()
 // A page template can provide this to change the HTML visitors see, e.g. to add ids to its headings.
