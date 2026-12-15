@@ -52,6 +52,29 @@ A theme adds the components it lists, and a component adds the components it nee
 - `app/`: a Nuxt layer, copied to `app/themes/<name>/`. It comes before the components layer, so a theme can replace a component's files. Its `theme.css` is added to the site's CSS, and styles the `c-*` classes of the components it uses: `css/defaults/` has the default look to start from.
 - `api/`: its example pages (a class implementing the template's `App\DataFixtures\ScaffoldInterface`), any entities and form types of its own, serializer config, tests, and new YAML files in `config/packages/` and `config/routes/`, copied to the same paths under `api/`.
 
+## The classes a theme styles
+
+Components and page templates put these classes on their markup, and a theme styles them in `@layer components`. They're public API: renaming or removing one breaks themes, so keep them few. A theme's own classes, such as the cheese shop's `c-sign`, aren't on this list.
+
+| From | Classes |
+|---|---|
+| `pages` | `c-container` `c-content` `c-stack` `c-buttons` `c-page-heading` (`data-size`: `compact` or `large`) `c-article` `c-article-image` `c-related` |
+| `title` | `c-title` `c-title-underlined` `c-intro` |
+| `navigation-link` | `c-nav-link` (`data-active`) `c-button` `c-button-outline` |
+| `section` | `c-section` `c-section-header` `c-section-title` |
+| `columns` | `c-stack` |
+| `card` | `c-card` `c-card-plain` `c-card-linked` `c-card-link` `c-card-image` `c-card-body` `c-card-title` |
+| `image` | `c-image` |
+| `html-content` | `c-panel` `c-callout` |
+| `collection` | `c-posts` `c-post` `c-post-image` `c-post-title` |
+| `form` | `c-form` |
+| `price` | `c-price` `c-price-amount` `c-price-highlight` |
+| `question` | `c-question` `c-question-title` |
+| `quote` | `c-quote` |
+| `video` | `c-video` `c-video-play` |
+
+`css/defaults/` in each theme has the default rules for them.
+
 ## A component's folder
 
 `components/<name>/`:
