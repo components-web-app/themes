@@ -1,5 +1,6 @@
 {
   "name": "columns",
   "description": "Two columns side by side, each holding its own components",
-  "module": "2.0.0-alpha.55"
+  "module": "2.0.0-alpha.55",
+  "bundle": "2.0.0-alpha.70"
 }

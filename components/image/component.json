@@ -1,5 +1,6 @@
 {
   "name": "image",
   "description": "A picture, with its alt text",
-  "module": "2.0.0-alpha.55"
+  "module": "2.0.0-alpha.55",
+  "bundle": "2.0.0-alpha.70"
 }

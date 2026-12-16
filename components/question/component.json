@@ -4,5 +4,6 @@
   "needs": [
     "rich-text"
   ],
-  "module": "2.0.0-alpha.55"
+  "module": "2.0.0-alpha.55",
+  "bundle": "2.0.0-alpha.70"
 }

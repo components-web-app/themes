@@ -27,7 +27,7 @@ A site has components, and at most one theme. A component is code: an entity, it
 | `title` | A heading, with a line of text under it | |
 | `video` | A YouTube or Vimeo video, with a picture until it plays | |
 
-They need `@cwa/nuxt` 2.0.0-alpha.55. `card`, `section` and `navigation-link` need api-components-bundle 2.0.0-alpha.68, for its link fields.
+They need `@cwa/nuxt` 2.0.0-alpha.55, and those with API code need api-components-bundle 2.0.0-alpha.70, for its `Cwa\ApiBundle` namespace.
 
 ## Add one
 
