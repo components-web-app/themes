@@ -11,11 +11,11 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Entity\Component\Sign;
 use Doctrine\ORM\Mapping as ORM;
-use Silverback\ApiComponentsBundle\Annotation as Silverback;
-use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
+use Cwa\ApiBundle\Annotation as Cwa;
+use Cwa\ApiBundle\Entity\Core\AbstractPageData;
 
 /** A product's page. Its title is the product's name. */
-#[Silverback\RoutePrefix('/cheeses')]
+#[Cwa\RoutePrefix('/cheeses')]
 #[ORM\Entity]
 #[ApiResource(
     mercure: true,

@@ -9,9 +9,9 @@ use ApiPlatform\Metadata\IriConverterInterface;
 use App\DataFixtures\Theme\Content;
 use App\Entity\BlogArticleData;
 use App\Entity\Title;
-use Silverback\ApiComponentsBundle\Entity\Component\Collection;
-use Silverback\ApiComponentsBundle\Fixture\Builder\PageBuilder;
-use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+use Cwa\ApiBundle\Entity\Component\Collection;
+use Cwa\ApiBundle\Fixture\Builder\PageBuilder;
+use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 
 class BlogScaffoldPart implements ScaffoldPartInterface
 {

@@ -10,9 +10,9 @@ use App\Entity\Image;
 use App\Entity\NavigationLink;
 use App\Entity\Section;
 use App\Entity\Title;
-use Silverback\ApiComponentsBundle\Entity\Component\Form;
-use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+use Cwa\ApiBundle\Entity\Component\Form;
+use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 use Symfony\Component\HttpFoundation\File\File;
 
 // Makes the published components the scaffold parts share.

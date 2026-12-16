@@ -11,8 +11,8 @@ use App\Entity\Question;
 use App\Entity\Quote;
 use App\Entity\Title;
 use App\Entity\Video;
-use Silverback\ApiComponentsBundle\Fixture\Builder\PageBuilder;
-use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+use Cwa\ApiBundle\Fixture\Builder\PageBuilder;
+use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 
 class ComponentsScaffoldPart implements ScaffoldPartInterface
 {

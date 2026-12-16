@@ -10,7 +10,7 @@ use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\QueryParameter;
 use Doctrine\ORM\Mapping as ORM;
-use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
+use Cwa\ApiBundle\Entity\Core\AbstractPageData;
 
 #[ORM\Entity]
 #[ApiResource(

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures\Theme\Parts;
 
 use App\DataFixtures\Theme\Content;
-use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 
 class NavigationScaffoldPart implements ScaffoldPartInterface
 {

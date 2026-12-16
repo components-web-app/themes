@@ -7,8 +7,8 @@ namespace App\DataFixtures\Theme\Parts;
 use App\DataFixtures\Theme\Content;
 use App\Entity\NavigationLink;
 use App\Entity\Title;
-use Silverback\ApiComponentsBundle\Fixture\Builder\PageBuilder;
-use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+use Cwa\ApiBundle\Fixture\Builder\PageBuilder;
+use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 
 class CoreScaffoldPart implements ScaffoldPartInterface
 {

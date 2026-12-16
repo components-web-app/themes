@@ -2,7 +2,7 @@
 
 namespace App\Form;
 
-use Silverback\ApiComponentsBundle\Form\AbstractType;
+use Cwa\ApiBundle\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;

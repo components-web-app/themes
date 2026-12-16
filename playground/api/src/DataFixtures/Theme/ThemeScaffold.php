@@ -7,7 +7,7 @@ namespace App\DataFixtures\Theme;
 use App\DataFixtures\ScaffoldInterface;
 use App\DataFixtures\Theme\Parts\ScaffoldPartInterface;
 use App\DataFixtures\Theme\Parts\ScaffoldState;
-use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 /** The playground's example pages, in place of the template's starter home page: one part for each area of the site. */

@@ -6,17 +6,17 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use Doctrine\ORM\Mapping as ORM;
-use Silverback\ApiComponentsBundle\Annotation as Silverback;
-use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-use Silverback\ApiComponentsBundle\Entity\Utility\UploadableTrait;
-use Silverback\ApiComponentsBundle\Validator\Constraints\UploadedImage;
+use Cwa\ApiBundle\Annotation as Cwa;
+use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+use Cwa\ApiBundle\Entity\Utility\PublishableTrait;
+use Cwa\ApiBundle\Entity\Utility\UploadableTrait;
+use Cwa\ApiBundle\Validator\Constraints\UploadedImage;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 
 // `file` is the picture shown until the video plays.
-#[Silverback\Publishable]
-#[Silverback\Uploadable]
+#[Cwa\Publishable]
+#[Cwa\Uploadable]
 #[ApiResource(mercure: true)]
 #[ORM\Entity]
 class Video extends AbstractComponent
@@ -33,7 +33,7 @@ class Video extends AbstractComponent
     #[ORM\Column(type: 'text', nullable: true)]
     public ?string $url = null;
 
-    #[Silverback\UploadableField(adapter: 'gcloud', urlGenerator: 'public', imagineFilters: ['thumbnail', 'general', 'large'])]
+    #[Cwa\UploadableField(adapter: 'gcloud', urlGenerator: 'public', imagineFilters: ['thumbnail', 'general', 'large'])]
     #[UploadedImage(maxSize: '20M')]
     public ?File $file = null;
 }

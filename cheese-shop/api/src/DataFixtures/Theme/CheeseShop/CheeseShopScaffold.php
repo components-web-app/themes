@@ -19,10 +19,10 @@ use App\Entity\ProductData;
 use App\Entity\Question;
 use App\Entity\Title;
 use App\Form\OrderFormType;
-use Silverback\ApiComponentsBundle\Entity\Component\Collection;
-use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-use Silverback\ApiComponentsBundle\Fixture\Builder\PageBuilder;
-use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+use Cwa\ApiBundle\Entity\Component\Collection;
+use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+use Cwa\ApiBundle\Fixture\Builder\PageBuilder;
+use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 
 /** The shop's pages, in place of the template's starter home page. */
 class CheeseShopScaffold implements ScaffoldInterface

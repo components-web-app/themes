@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures\Theme\Parts;
 
 use App\Entity\Section;
-use Silverback\ApiComponentsBundle\Fixture\Builder\GroupBuilder;
+use Cwa\ApiBundle\Fixture\Builder\GroupBuilder;
 
 class ScaffoldState
 {
