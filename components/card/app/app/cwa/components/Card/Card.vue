@@ -1,6 +1,6 @@
 <template>
   <div
-    class="c-card"
+    class="c-card isolate"
     :class="{ 'c-card-plain': !files.file?.displayMedia, 'c-card-linked': linked }"
   >
     <img
@@ -9,7 +9,7 @@
       :srcset="files.file.srcset"
       sizes="(max-width: 640px) 100vw, 400px"
       :alt="resource?.data?.alt || ''"
-      class="c-card-image block w-full object-cover"
+      class="c-card-image block w-full rounded-t-[inherit] object-cover"
     >
     <div class="c-card-body">
       <component
