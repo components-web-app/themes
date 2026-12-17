@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="embedUrl || $cwa.admin.isEditing"
-    class="c-video relative overflow-hidden"
+    class="c-video relative isolate overflow-hidden"
   >
     <iframe
       v-if="playing && embedUrl"
@@ -9,7 +9,7 @@
       :src="embedUrl"
       :title="resource?.data?.title"
       allow="autoplay; fullscreen; picture-in-picture"
-      class="absolute inset-0 size-full bg-black scheme-normal"
+      class="absolute inset-0 size-full rounded-[inherit] bg-black scheme-normal"
     />
     <template v-else-if="embedUrl">
       <img
@@ -18,7 +18,7 @@
         :srcset="files.file.srcset"
         sizes="(max-width: 1200px) 100vw, 1200px"
         alt=""
-        class="absolute inset-0 size-full object-cover"
+        class="absolute inset-0 size-full rounded-[inherit] object-cover"
       >
       <button
         type="button"
@@ -39,7 +39,7 @@
     <LazyCwaUiEditPlaceholder
       v-else
       label="Add a video link"
-      class="absolute inset-0"
+      class="absolute inset-0 rounded-[inherit]"
     >
       Add a video link
     </LazyCwaUiEditPlaceholder>

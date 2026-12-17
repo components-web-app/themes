@@ -5,11 +5,11 @@
       :to="link"
       class="block"
     >
-      <div class="c-post-image relative overflow-hidden">
+      <div class="c-post-image relative isolate overflow-hidden">
         <CollectionImage
           v-if="post.image"
           :iri="post.image"
-          class="absolute inset-0"
+          class="absolute inset-0 rounded-[inherit]"
         />
       </div>
       <component
