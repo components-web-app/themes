@@ -85,6 +85,8 @@ Components and page templates put these classes on their markup, and a theme sty
 
 `cwa add` puts the packages a project doesn't have yet in `app/package.json` and its lockfile, and `cwa remove` takes those out again. List peer dependencies that aren't `vue`, `nuxt` or `tailwindcss` too.
 
+When a change to a component breaks the components that use it, raise its `module`, even if it would work with an older one. It's the only way `cwa add` can tell that a project's copy is too old.
+
 There are no migrations here. `cwa add` generates one from the entities, so it fits whatever tables the project already has.
 
 ## The text editor
