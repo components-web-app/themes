@@ -10,6 +10,9 @@
   .c-hero-image { position: absolute; inset: 0; overflow: hidden; }
   /* The space below keeps a long title and the buttons off the cheese. */
   .c-hero .c-page-heading { position: relative; align-self: start; justify-self: center; width: min(100%, 56rem); padding-block: clamp(3rem, 6vw, 5.5rem) clamp(17rem, 27vw, 28rem); }
+  /* Clicks on the space around the title reach the picture, or its add button when there's none. */
+  .c-hero .c-page-heading { pointer-events: none; }
+  .c-hero .c-page-heading > .c-container > * { pointer-events: auto; }
   .c-hero .c-page-heading[data-size='large'] .c-title { font-size: clamp(2.75rem, 7vw, 5rem); color: #fff; }
   .c-hero .c-intro { font-size: 1.25rem; }
   .c-hero .c-button { border-color: #f4c95d; background: #f4c95d; color: #261f17; }
