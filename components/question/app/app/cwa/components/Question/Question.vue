@@ -19,7 +19,7 @@
         class="shrink-0 group-open:rotate-180"
       />
     </component>
-    <HtmlField
+    <CwaHtmlField
       :iri="iri"
       prose-class="prose max-w-none pb-6 *:first:mt-0 *:last:mb-0"
     />

@@ -1,6 +1,9 @@
 <template>
   <article>
-    <HtmlField :iri="iri" />
+    <CwaHtmlField
+      :iri="iri"
+      prose-class="prose max-w-none"
+    />
   </article>
 </template>
 

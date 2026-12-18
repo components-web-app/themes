@@ -1,6 +1,9 @@
 <template>
   <aside class="c-callout">
-    <HtmlField :iri="iri" />
+    <CwaHtmlField
+      :iri="iri"
+      prose-class="prose max-w-none"
+    />
   </aside>
 </template>
 

@@ -89,13 +89,6 @@ There are no migrations here. `cwa add` generates one from the entities, so it f
 
 ## The text editor
 
-The `rich-text` component has the TipTap editor with co-editing (`components/rich-text/app/app/components/TipTapHtmlEditor.vue`, `components/rich-text/app/app/tiptap/`) and `HtmlField`. Sites made from a template older than this repository have their own copy in `app/app/`: take editor fixes from here, the component and the `tiptap/` folder together.
+The `rich-text` component adds the [`@cwa/nuxt-tiptap`](https://github.com/components-web-app/cwa-nuxt-tiptap) package: the TipTap editor with co-editing, and `<CwaHtmlField>`. Its README lists the props, and how to add your own TipTap extensions in `app/app/tiptap.config.ts`.
 
-`TipTapHtmlEditor`'s props let a site keep one identical copy. Set them on `HtmlField` too, which passes them to the editor, for example `<HtmlField :iri="iri" :config="{ orderedList: true }" />`:
-
-- `config`: hides a menu button (`{ h1: false }`) or shows an opt-in one (`{ orderedList: true, blockquote: true }`).
-- `no-menu`: no menus, for a plain text box such as a call to action. Keyboard shortcuts still apply.
-- `extensions`: the site's own TipTap extensions, added after the editor's, for example to keep markup an older editor stored.
-- `to-stored-html`: rewrites the editor's HTML before it's saved; the editor must read the result back as the same document.
-
-Keep a site's own extensions in their own file under `app/app/tiptap/`, so the editor's files can be replaced from here.
+Older sites have a copy of the editor and use `<HtmlField>`. To move one to the package, follow "Move from the copied editor" in that README.
