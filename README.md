@@ -18,7 +18,7 @@ A site has components, and at most one theme. A component is code: an entity, it
 | `html-content` | Text with headings, links and lists | `rich-text` |
 | `image` | A picture, with its alt text | |
 | `navigation-link` | A link to a page or an address, in the menus or as a button | |
-| `pages` | Six page templates, with page data for blog articles and nested pages | `title`, `navigation-link` |
+| `pages` | Six page templates, with page data for blog articles and nested pages | `title`, `navigation-link`, `html-content`, `image` |
 | `price` | What something costs, and a note about it | |
 | `question` | A question that opens to show its answer | `rich-text` |
 | `quote` | Something a customer said, and their name | |
