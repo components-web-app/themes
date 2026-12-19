@@ -156,7 +156,7 @@
       <UCheckbox v-model="isChecked">
         <template #label>
           <!-- eslint-disable-next-line vue/no-v-html -->
-          <span v-html="checkbox.vars.value?.label || 'Check this box'" />
+          <span v-html="checkbox.vars.value?.label || 'Check this box'" /><!-- nosemgrep: cwa-v-html -- the label comes from the form type, never from visitors or editors -->
         </template>
       </UCheckbox>
     </UFormField>
