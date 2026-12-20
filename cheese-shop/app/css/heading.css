@@ -3,7 +3,8 @@
   .c-page-heading[data-size='compact'] { position: relative; isolation: isolate; display: flex; flex-direction: column; padding-top: 0; background: var(--wall); color: var(--wall-text); }
   .c-page-heading[data-size='compact'] > .c-container { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 3rem 2.25rem; }
   .c-page-heading[data-size='compact'] > .c-container > * { max-width: 100%; }
-  .c-page-heading[data-size='compact'] .c-title { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.08; color: #fff; }
+  .c-page-heading[data-size='compact'] .c-title { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.08; }
+  .c-page-heading[data-size='compact'] .c-title:not(:is(.c-look-label, .c-look-ticket) *) { color: #fff; }
   .c-page-heading[data-size='compact'] .c-intro { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
   /* Clicks beside the title reach the picture, or its add button. */
   .c-page-heading[data-size='compact'] > .c-container { pointer-events: none; }
