@@ -7,7 +7,9 @@
 @import "./css/defaults/contact.css";
 
 @import "./css/shell.css";
+@import "./css/heading.css";
 @import "./css/content.css";
+@import "./css/blog.css";
 @import "./css/sign.css";
 @import "./css/product.css";
 
@@ -27,6 +29,10 @@
     --ui-text-muted: #6b6052;
     --ui-text-highlighted: #261f17;
     --ui-radius: 0.25rem;
+    /* The wall in the counter picture, so a picture can fade into it. */
+    --wall: #35462c;
+    --wall-text: #f6efdf;
+    --gold: #f4c95d;
   }
 }
 

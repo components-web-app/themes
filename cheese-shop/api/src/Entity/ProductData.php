@@ -19,6 +19,7 @@ use Cwa\ApiBundle\Entity\Core\AbstractPageData;
 #[ORM\Entity]
 #[ApiResource(
     mercure: true,
+    order: ['title' => 'ASC'],
     parameters: [
         'search' => new QueryParameter(filter: new FreeTextQueryFilter(new OrFilter(new PartialSearchFilter())), properties: ['title']),
     ],
@@ -35,4 +36,24 @@ class ProductData extends AbstractPageData
     #[ORM\ManyToOne(targetEntity: Sign::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     public ?Sign $sign = null;
+
+    /** Where it comes from, e.g. Somerset, England. */
+    #[ORM\Column(type: 'text', nullable: true)]
+    public ?string $origin = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    public ?string $milk = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    public ?string $goodWith = null;
+
+    #[ORM\ManyToOne(targetEntity: HtmlContent::class)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    public ?HtmlContent $about = null;
+
+    /** A list of cheeses links to it. */
+    public function getRoutePath(): ?string
+    {
+        return $this->getRoute()?->getPath();
+    }
 }

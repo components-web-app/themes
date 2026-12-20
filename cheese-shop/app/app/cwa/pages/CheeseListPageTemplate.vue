@@ -1,7 +1,15 @@
-<!-- A title and intro, then signs, then a card for each cheese. -->
+<!-- A title beside a picture, then every cheese, then anything else the page needs. -->
 <template>
   <div>
     <PageHeading>
+      <template #picture>
+        <CwaComponentGroup
+          reference="image"
+          :location="iri"
+          :allowed-components="[{ component: CwaComponentNames.Image, ui: ['Banner'] }]"
+          :max-components="1"
+        />
+      </template>
       <CwaComponentGroup
         reference="heading"
         :location="iri"
@@ -10,18 +18,18 @@
       />
     </PageHeading>
     <div class="c-container c-content c-stack">
-      <CwaComponentGroup
-        reference="signs"
-        :location="iri"
-        :allowed-components="[CwaComponentNames.Sign]"
-      />
+      <!-- The collection adds new cheeses by itself. Cards are for a list you pick by hand. -->
       <div class="c-product-cards">
         <CwaComponentGroup
           reference="cheeses"
           :location="iri"
-          :allowed-components="[CwaComponentNames.Card]"
+          :allowed-components="[{ component: CwaComponentNames.Collection, ui: ['Products'] }, CwaComponentNames.Card]"
         />
       </div>
+      <CwaComponentGroup
+        reference="primary"
+        :location="iri"
+      />
     </div>
   </div>
 </template>

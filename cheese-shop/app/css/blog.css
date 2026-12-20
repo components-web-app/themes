@@ -1,0 +1,49 @@
+@layer components {
+  [type='search'] { --ui-bg: #fff; --ui-border-accented: #cdbf9f; }
+  .c-posts { gap: 3rem 1.75rem; }
+  .c-post-link { display: block; }
+  /* The cheese counter stands in for a picture that isn't there yet, here and on a cheese's card. */
+  .c-post-image, .c-product-photo { background: var(--wall) url('../images/counter.webp') 86% 100% / cover; }
+  .c-post-image { border-radius: 0.5rem; }
+  .c-post-image img, .c-product-photo img { transition: scale 0.4s; }
+  @media (prefers-reduced-motion: no-preference) { :is(.c-post-link, .c-product-link):hover img { scale: 1.04; } }
+  .c-post-summary { margin-top: 0.5rem; }
+  .c-post-date { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--ui-text-muted); }
+
+  /* The blog's own page: the newest article large, then rows of three. A short last row widens to fill its space. */
+  @media (min-width: 900px) {
+    .c-content > div > .relative > .c-posts { grid-template-columns: repeat(6, 1fr); row-gap: 4rem; }
+    .c-content > div > .relative > .c-posts > .c-post {
+      grid-column: span 2;
+      &:nth-child(3n):last-child, &:nth-child(3n + 2):nth-last-child(2) { grid-column: span 3; }
+      &:first-child, &:nth-child(3n + 2):last-child { grid-column: 1 / -1; }
+      &:is(:first-child, :nth-child(3n + 2):last-child) .c-post-link { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: clamp(2rem, 4vw, 3.5rem); }
+      &:is(:first-child, :nth-child(3n + 2):last-child) .c-post-image { aspect-ratio: 16 / 10; }
+      &:is(:first-child, :nth-child(3n + 2):last-child) .c-post-title { margin-top: 0; font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.1; }
+      &:is(:first-child, :nth-child(3n + 2):last-child) .c-post-summary { margin-top: 1rem; font-size: 1.125rem; }
+    }
+  }
+
+  .c-byline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.5rem; }
+  .c-article { padding-top: 0; }
+  .c-article-body { max-width: 42rem; margin-inline: auto; }
+  .c-contents { max-width: 42rem; margin: 0 auto 2.5rem; padding: 1.25rem 1.5rem; border-radius: 0.5rem; background: var(--ui-bg-elevated); }
+  .c-contents > p { margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.25rem; color: var(--ui-text-highlighted); }
+  .c-contents > a { display: flex; align-items: center; min-height: 2.75rem; line-height: 1.3; }
+  .c-contents > a:hover { color: var(--ui-primary); text-decoration: underline; }
+  @media (min-width: 1024px) {
+    .c-article { display: grid; grid-template-columns: 14rem minmax(0, 42rem); justify-content: space-between; align-items: start; }
+    .c-article > .c-article-body { grid-column: 2; margin: 0; width: 100%; }
+    .c-contents { position: sticky; top: 2rem; margin: 0; }
+    .c-article:not(:has(.c-contents)) { display: block; }
+    .c-article:not(:has(.c-contents)) > .c-article-body { margin-inline: auto; }
+  }
+  .c-related { padding-block: clamp(3rem, 6vw, 5rem); border: 0; background: var(--ui-bg-elevated); }
+}
+
+@layer utilities {
+  .c-article-body .prose.prose { font-size: 1.1875rem; line-height: 1.7; }
+  .c-article-body .prose.prose > p:first-child { margin-top: 0; font-size: 1.4375rem; line-height: 1.5; color: var(--ui-text-highlighted); }
+  .c-article-body .prose.prose h2 { margin-block: 2.75rem 0.75rem; }
+  .c-article-body .prose.prose h2:first-child { margin-top: 0; }
+}

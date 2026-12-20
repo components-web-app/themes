@@ -1,15 +1,66 @@
 @layer components {
-  .c-section-title { font-family: var(--font-display); font-size: 2.25rem; font-weight: 400; }
-  .c-card { border-color: transparent; }
+  .c-content { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .c-stack.c-content { row-gap: clamp(3.5rem, 6vw, 5.5rem); }
+  /* Text on its own keeps to a readable width. */
+  .c-content > article:has(> .prose), .c-content > .c-callout { max-width: 46rem; }
+
+  .c-section-header { align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--ui-border); }
+  .c-section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 400; }
+  .c-section-header a { font-weight: 600; color: var(--ui-primary); }
+  .c-section-header a::after { content: '→'; margin-left: 0.5rem; transition: translate 0.2s; }
+  .c-section-header a:hover::after { translate: 0.25rem 0; }
+
+  .c-card { border-color: transparent; background: #fff; box-shadow: 0 1px 2px #40382e1a, 0 18px 36px -28px #40382e80; transition: translate 0.2s, box-shadow 0.2s; }
+  .c-card-linked:hover { border-color: transparent; translate: 0 -4px; box-shadow: 0 1px 2px #40382e1a, 0 26px 40px -26px #40382e99; }
   .c-card-image { aspect-ratio: 4 / 3; }
-  .c-card-title, .c-post-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; }
-  .c-article-image { max-width: 46rem; margin-inline: auto; }
+  /* Beside cards with pictures, one without gets the cheese counter. */
+  .c-stack:has(> .c-card:not(.c-card-plain)) > .c-card-plain::before { content: ''; display: block; aspect-ratio: 4 / 3; background: var(--wall) url('../images/counter.webp') 86% 100% / cover; }
+  .c-card-title, .c-post-title { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.2; font-weight: 400; }
   .c-quote blockquote { font-family: var(--font-display); }
-  .c-price { text-align: center; }
-  .c-price-amount { font-family: var(--font-display); font-weight: 400; }
-  .c-price-highlight { background: var(--ui-primary); }
+
+  /* Columns: the Green panel style sets a picture flush against the panel's edge. */
+  .c-columns { display: grid; gap: 2rem 3.5rem; }
+  @media (min-width: 768px) { .c-columns { grid-template-columns: 1fr 1fr; } }
+  .c-columns-feature { gap: 0; overflow: hidden; border-radius: 0.75rem; background: var(--wall); color: var(--wall-text); }
+  .c-columns-feature > .c-stack { align-content: center; padding: clamp(2rem, 5vw, 4rem); }
+  .c-columns-feature > .c-stack:has(> .c-image) { position: relative; min-height: clamp(16rem, 34vw, 26rem); padding: 0; }
+  .c-columns-feature > .c-stack > .c-image { position: absolute; inset: 0; }
+  .c-columns-feature .c-button { border-color: var(--gold); background: var(--gold); color: #261f17; }
+  .c-columns-feature .c-button:hover { border-color: #ffdc85; background: #ffdc85; }
+  .c-columns-feature :focus-visible { outline-color: var(--gold); }
+
+  .c-price { position: relative; padding: 2.25rem 1.75rem; border: 1px solid var(--ui-border); border-radius: 0.75rem; background: #fff; text-align: center; }
+  .c-price-amount { font-family: var(--font-display); font-size: 3.5rem; line-height: 1.1; font-weight: 400; }
+  .c-price-highlight { border-color: var(--wall); background: var(--wall); color: var(--wall-text); }
+  .c-price-highlight .c-price-amount { color: var(--gold); }
+
+  .c-form { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--ui-border); border-radius: 0.75rem; background: #fff; }
+
+  /* A section of questions has its heading beside them. */
+  @media (min-width: 900px) {
+    .c-section:has(> .c-stack > .c-question) { display: grid; grid-template-columns: 1fr 2fr; align-items: start; gap: 3.5rem; }
+    .c-section:has(> .c-stack > .c-question) .c-section-header { padding-top: 0.75rem; border: 0; }
+  }
 }
 
 @layer utilities {
+  /* A section's cards side by side: rows of three, filling the last row as the cheeses do. */
+  @media (min-width: 900px) {
+    .c-section[class*='c-stack]:grid'] > .c-stack:has(> .c-card) { grid-template-columns: repeat(6, 1fr); }
+    .c-section[class*='c-stack]:grid'] > .c-stack > .c-card {
+      grid-column: span 2;
+      &:nth-child(3n + 1):nth-last-child(2), &:nth-child(3n + 1):nth-last-child(2) ~ &, &:nth-child(3n + 1):nth-last-child(4), &:nth-child(3n + 1):nth-last-child(4) ~ & { grid-column: span 3; }
+    }
+  }
   .prose.prose :is(h2, h3) { font-family: var(--font-display); font-weight: 400; }
+  .prose.prose { font-size: 1.0625rem; line-height: 1.7; }
+  .prose.prose h2 { margin-block: 2.25rem 0.75rem; font-size: 2rem; line-height: 1.2; }
+  .prose.prose > :first-child { margin-top: 0; }
+  .prose.prose > :last-child { margin-bottom: 0; }
+  .c-section-header.c-section-header a { text-decoration: none; }
+  .c-columns-feature .c-image.c-image > :has(> img) { width: 100%; height: 100%; }
+  .c-columns-feature .c-image.c-image img { width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+  .c-columns-feature .c-image.c-image [data-placeholder] { border-radius: 0; background: transparent; }
+  .c-columns-feature .prose.prose { --tw-prose-body: var(--wall-text); --tw-prose-headings: #fff; --tw-prose-links: var(--gold); --tw-prose-bold: #fff; }
+  .c-columns-feature .prose.prose h2 { margin-top: 0; font-size: clamp(2rem, 4vw, 2.75rem); }
 }

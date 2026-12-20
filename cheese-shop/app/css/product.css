@@ -1,15 +1,32 @@
 @layer components {
-  /* The cheese list's cards. */
-  .c-product-cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-  .c-product-cards .c-card { box-shadow: 0 14px 30px -22px #0007; transition: translate 0.2s, box-shadow 0.2s; }
-  .c-product-cards .c-card-linked:hover { translate: 0 -3px; box-shadow: 0 20px 36px -22px #0009; }
+  /* The cheese list: cards picked by hand, or one collection across the whole row. */
+  .c-product-cards { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .c-product-cards > :not(.c-card) { grid-column: 1 / -1; }
 
-  /* A cheese's page: its photo beside its name, description and sign. */
-  .c-product { display: grid; align-items: center; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
-  @media (min-width: 768px) { .c-product { grid-template-columns: 1.1fr 1fr; } }
-  .c-product .c-image img { width: 100%; box-shadow: 0 24px 48px -28px #000a; }
-  .c-product-info { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; min-width: 0; }
-  .c-product-info .c-title { font-size: clamp(2.5rem, 6vw, 4rem); }
-  .c-product-info .c-intro { margin-top: 0; font-size: 1.25rem; }
-  .c-product-info .c-sign { margin-inline: 0.25rem 0; }
+  .c-products { display: grid; gap: 2.5rem 1.75rem; }
+  @media (min-width: 640px) { .c-products { grid-template-columns: 1fr 1fr; } }
+  /* Rows of three. Any left over widen to fill the last row, and four become two rows of two. */
+  @media (min-width: 900px) {
+    .c-products { grid-template-columns: repeat(6, 1fr); }
+    .c-product-card {
+      grid-column: span 2;
+      &:nth-child(3n + 1):nth-last-child(2), &:nth-child(3n + 1):nth-last-child(2) ~ &, &:nth-child(3n + 1):nth-last-child(4), &:nth-child(3n + 1):nth-last-child(4) ~ & { grid-column: span 3; }
+      &:nth-child(3n + 1):nth-last-child(2), &:nth-child(3n + 1):nth-last-child(2) ~ &, &:nth-child(3n + 1):nth-last-child(4), &:nth-child(3n + 1):nth-last-child(4) ~ & { .c-product-photo { aspect-ratio: 16 / 9; } }
+    }
+  }
+  .c-product-link { display: block; height: 100%; overflow: hidden; border-radius: 0.5rem; background: #fff; box-shadow: 0 1px 2px #40382e1a, 0 18px 36px -28px #40382e80; transition: translate 0.2s, box-shadow 0.2s; }
+  .c-product-link:hover { translate: 0 -4px; box-shadow: 0 1px 2px #40382e1a, 0 26px 40px -26px #40382e99; }
+  .c-product-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+  .c-product-body { padding: 1.25rem 1.5rem 1.5rem; }
+  .c-product-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+  .c-product-price { font-weight: 600; color: var(--ui-primary); }
+
+  /* A cheese's page. */
+  .c-product-heading .c-sign { --ui-bg: var(--wall); --cord: #e9d9b4; margin: 4.25rem 0 0.5rem 0.25rem; }
+  .c-product-about { display: grid; align-items: start; gap: 2.5rem clamp(2.5rem, 7vw, 6rem); }
+  @media (min-width: 900px) { .c-product-about:has(.prose):has(> dl) { grid-template-columns: 1.6fr 1fr; } }
+  .c-facts { border-top: 2px solid var(--ui-primary); }
+  .c-facts > div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--ui-border); }
+  .c-facts dt { color: var(--ui-text-muted); }
+  .c-facts dd { font-weight: 500; color: var(--ui-text-highlighted); }
 }

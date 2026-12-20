@@ -1,6 +1,6 @@
 <template>
   <div class="flex min-h-dvh flex-col bg-default text-default">
-    <header class="c-container flex flex-col items-center pt-5 pb-3">
+    <header class="c-container c-header">
       <NuxtLink
         to="/"
         class="flex min-h-11 items-center"
@@ -9,7 +9,7 @@
       </NuxtLink>
       <nav
         aria-label="Main"
-        class="flex flex-wrap justify-center gap-x-[clamp(1.125rem,4vw,2.25rem)]"
+        class="flex flex-wrap gap-x-[clamp(1.125rem,4vw,2.25rem)]"
       >
         <CwaComponentGroup
           reference="top"
