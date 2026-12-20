@@ -1,8 +1,8 @@
 {
   "name": "rich-text",
   "description": "The rich-text editor: headings, links, languages and live co-editing",
-  "module": "2.0.0-alpha.62",
+  "module": "2.0.0-alpha.69",
   "packages": {
-    "@cwa/nuxt-tiptap": "0.1.0-alpha.3"
+    "@cwa/nuxt-tiptap": "0.1.0-alpha.4"
   }
 }
