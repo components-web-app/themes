@@ -50,7 +50,7 @@ A theme adds the components it lists, and a component adds the components it nee
 
 - `theme.json`: its name, the components it uses (`components`), the npm packages its code imports (`packages`), the Composer packages it uses (`composer`), and the oldest `@cwa/nuxt` (`module`) and api-components-bundle (`bundle`) it works with.
 - `app/`: a Nuxt layer, copied to `app/themes/<name>/`. It comes before the components layer, so a theme can replace a component's files. Its `theme.css` is added to the site's CSS, and styles the `c-*` classes of the components it uses: `css/defaults/` has the default look to start from.
-- `api/`: its example pages (a class implementing the template's `App\DataFixtures\ScaffoldInterface`), any entities and form types of its own, serializer config, tests, and new YAML files in `config/packages/` and `config/routes/`, copied to the same paths under `api/`.
+- `api/`: its example pages (a class implementing the template's `App\DataFixtures\ScaffoldInterface`), any entities and form types of its own, serializer config, and new YAML files in `config/packages/` and `config/routes/`, copied to the same paths under `api/`.
 
 ## The classes a theme styles
 
@@ -81,13 +81,27 @@ Components and page templates put these classes on their markup, and a theme sty
 
 - `component.json`: its name, the components it needs (`needs`), its packages, and the oldest `@cwa/nuxt` and api-components-bundle it works with.
 - `app/`: copied into the shared components layer, `app/themes/components/`. `app/nuxt.config.ts`, if there is one, holds the component's own Nuxt settings.
-- `api/`: its entity and tests, as for a theme.
+- `api/`: its entity, as for a theme.
+
+Its tests go in [`tests/<name>/`](#tests), not here: `cwa add` copies everything in `api/`, and a site doesn't need them.
 
 `cwa add` puts the packages a project doesn't have yet in `app/package.json` and its lockfile, and `cwa remove` takes those out again. List peer dependencies that aren't `vue`, `nuxt` or `tailwindcss` too.
 
 When a change to a component breaks the components that use it, raise its `module`, even if it would work with an older one. It's the only way `cwa add` can tell that a project's copy is too old.
 
 There are no migrations here. `cwa add` generates one from the entities, so it fits whatever tables the project already has.
+
+## Tests
+
+`tests/<component>/` has a component's API tests, laid out as in a project's `api/tests/`. They stay in this repository. Run them in a project that has the components and is running:
+
+```sh
+npx create-cwa my-test --theme none --start
+cd my-test && npx -p create-cwa cwa add theme ../themes/playground && cd ..
+themes/tests/run.sh my-test
+```
+
+The script copies the tests in, runs them on a separate `themes_test` database, and takes them out again. Run them before you push a change to a component's `api/`.
 
 ## The text editor
 
