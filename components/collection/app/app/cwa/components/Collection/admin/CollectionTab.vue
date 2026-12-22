@@ -5,7 +5,7 @@ import { pageDataConfig } from '#build/cwa-page-data'
 import { collectionSourceOptions } from '../../../../collection/collection-sources'
 
 const { exposeMeta, $cwa } = useCwaResourceManagerTab({
-  name: 'Collection',
+  name: 'Items',
 })
 
 const categoryOptions = ref<{ label: string, value: string }[]>([])

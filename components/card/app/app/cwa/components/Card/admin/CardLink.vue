@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCwaResourceManagerTab } from '#imports'
 
-const { exposeMeta } = useCwaResourceManagerTab({ name: 'Link', order: 2 })
+const { exposeMeta } = useCwaResourceManagerTab({ name: 'Link', order: 3 })
 
 defineExpose(exposeMeta)
 </script>

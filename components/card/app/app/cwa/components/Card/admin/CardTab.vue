@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCwaResourceManagerTab } from '#imports'
 
-const { exposeMeta } = useCwaResourceManagerTab({ name: 'Card' })
+const { exposeMeta } = useCwaResourceManagerTab({ name: 'Content', order: 1 })
 
 defineExpose(exposeMeta)
 </script>
@@ -17,11 +17,6 @@ defineExpose(exposeMeta)
       field="text"
       label="Text"
       width="lg"
-    />
-    <CwaUiImageAlt
-      field="file"
-      alt-field="alt"
-      label="Picture"
     />
   </CwaUiManagerTab>
 </template>

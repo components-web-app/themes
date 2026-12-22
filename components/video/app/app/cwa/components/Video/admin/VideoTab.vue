@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCwaResourceManagerTab } from '#imports'
 
-const { exposeMeta } = useCwaResourceManagerTab({ name: 'Video' })
+const { exposeMeta } = useCwaResourceManagerTab({ name: 'Video', order: 1 })
 
 defineExpose(exposeMeta)
 </script>
@@ -9,19 +9,14 @@ defineExpose(exposeMeta)
 <template>
   <CwaUiManagerTab>
     <CwaUiInput
-      field="title"
-      label="Title"
-      width="lg"
-    />
-    <CwaUiInput
       field="url"
       label="YouTube or Vimeo link"
       width="lg"
     />
-    <CwaUiFileUpload
-      field="file"
-      label="Picture"
-      accept="image/*"
+    <CwaUiInput
+      field="title"
+      label="Title"
+      width="lg"
     />
   </CwaUiManagerTab>
 </template>

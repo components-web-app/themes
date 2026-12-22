@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCwaResourceManagerTab } from '#imports'
 
-const { exposeMeta } = useCwaResourceManagerTab({ name: 'Section' })
+const { exposeMeta } = useCwaResourceManagerTab({ name: 'Content', order: 1 })
 
 defineExpose(exposeMeta)
 </script>
@@ -11,11 +11,6 @@ defineExpose(exposeMeta)
     <CwaUiInput
       field="title"
       label="Heading"
-      width="lg"
-    />
-    <CwaUiInput
-      field="linkLabel"
-      label="Link label"
       width="lg"
     />
   </CwaUiManagerTab>
