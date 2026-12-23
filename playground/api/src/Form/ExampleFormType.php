@@ -21,6 +21,10 @@ use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\IsTrue;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
+/**
+ * Shows each kind of field CWA can render. It is a demo: nothing listens for its success, so answers are checked
+ * and dropped. Copy the limits below if you base a real form on it, and add spam protection and a rate limit.
+ */
 class ExampleFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -34,6 +38,8 @@ class ExampleFormType extends AbstractType
                         'placeholder' => '',
                     ],
                     'label' => 'Plain text input (no validation)',
+                    // Only a length cap, so a visitor can't post a huge value.
+                    'constraints' => [new Length(max: 255, maxMessage: 'Must be 255 characters or fewer')],
                 ]
             )
             ->add(
@@ -83,6 +89,7 @@ class ExampleFormType extends AbstractType
                     'label' => 'Your Email',
                     'constraints' => [
                         new NotBlank(message: "Please provide a valid email"),
+                        new Length(max: 254, maxMessage: 'Your email must be 254 characters or fewer'),
                         new Email(message: "Your email doesn't seem to be valid"),
                     ]
                 ]
@@ -98,6 +105,7 @@ class ExampleFormType extends AbstractType
                     'label' => 'Message',
                     'constraints' => [
                         new NotBlank(message: "Please provide a message here"),
+                        new Length(max: 5000, maxMessage: 'Your message must be 5,000 characters or fewer'),
                     ]
                 ]
             )
@@ -190,7 +198,8 @@ class ExampleFormType extends AbstractType
                     'error_bubbling' => false,
                     'empty_data' => [new ChildType()],
                     'constraints' => [
-                        new Count(min: 1, minMessage: 'At least one child is required with a name'),
+                        // allow_add accepts as many entries as are posted, so cap them.
+                        new Count(min: 1, max: 20, minMessage: 'At least one child is required with a name', maxMessage: 'Add 20 children or fewer'),
                     ],
                 ]
             )
@@ -207,9 +216,10 @@ class ExampleFormType extends AbstractType
                     'error_bubbling' => false,
                     'empty_data' => [],
                     'constraints' => [
+                        new Count(max: 20, maxMessage: 'Add 20 entries or fewer'),
                         new All(constraints: [
                             new NotBlank(message: 'Please fill in this entry or remove it'),
-                            new Length(min: 2, minMessage: 'Must be at least 2 characters'),
+                            new Length(min: 2, max: 255, minMessage: 'Must be at least 2 characters', maxMessage: 'Must be 255 characters or fewer'),
                         ]),
                     ],
                 ]
@@ -231,6 +241,7 @@ class ExampleFormType extends AbstractType
     {
         $resolver->setDefaults(
             [
+                // Off: the API is stateless, so Symfony's session-based CSRF token can't be checked when CWA posts the form.
                 'csrf_protection' => false,
                 'attr' => [
                     'novalidate' => 'novalidate',

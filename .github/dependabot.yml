@@ -1,0 +1,9 @@
+# Weekly update checks (SECURITY.md). Only the workflows' actions: the themes have no package.json, composer.json or
+# lockfile of their own, because their packages go into each project's (theme.json and component.json "packages").
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

@@ -1,0 +1,71 @@
+# Main is the release: `cwa add` downloads it into projects, so what lands there must already be checked.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  security-scan:
+    name: Security scan (Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Exit 2 is semgrep.dev or Docker Hub being unreachable, not a finding: warn rather than block a fix.
+      - name: Scan the code with Semgrep
+        run: |
+          code=0
+          sh scripts/security-scan.sh || code=$?
+          if [ "$code" = 2 ]; then
+            echo "::warning::The security scan couldn't run."
+            exit 0
+          fi
+          exit "$code"
+
+  check:
+    name: Themes and components
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # create-cwa needs Node 22.13 or later, so the check runs on what cwa itself runs on.
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Check theme.json and component.json files
+        run: node scripts/check.mjs
+
+      # The template's PHP: newer syntax than the runner's own PHP would fail here but work in projects.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.5'
+          tools: none
+          coverage: none
+
+      - name: Lint PHP syntax
+        run: |
+          out=$(git ls-files -z '*.php' | xargs -0 -n 1 php -n -l 2>&1) || {
+            echo "$out" | grep -v '^No syntax errors detected'
+            exit 1
+          }

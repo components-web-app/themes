@@ -16,6 +16,7 @@ namespace App\Form;
 use Cwa\ApiBundle\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
 class ChildType extends AbstractType
@@ -30,6 +31,7 @@ class ChildType extends AbstractType
                     'label' => 'Child object text label',
                     'constraints' => [
                         new NotBlank(message: 'Please provide your name'),
+                        new Length(max: 255, maxMessage: 'The name must be 255 characters or fewer'),
                     ],
                 ]
             );

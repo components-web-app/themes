@@ -1,0 +1,64 @@
+# The rules from the template's .semgrep/cwa.yaml that fit the code here: the themes and components are copied into
+# projects, so they should pass the scan a project runs. scripts/security-scan.sh runs every file in this folder.
+rules:
+  - id: cwa-v-html
+    message: v-html writes unsanitised HTML. Use v-cwa-html for stored content. If the value never holds visitor or editor input, mark the line with nosemgrep and say why.
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.vue"]
+    pattern-regex: "(?<![\\w-])v-html(?:\\.[\\w.]+)?\\s*=\\s*[\"\u0027]"
+  - id: cwa-visitor-ip
+    message: Behind Cloudflare getClientIp() is an edge address shared by many visitors. Inject the project's App\Http\VisitorIp.
+    severity: ERROR
+    languages: [php]
+    pattern-either:
+      - pattern: $R->getClientIp()
+      - pattern: $R->getClientIps()
+      - pattern: $_SERVER["REMOTE_ADDR"]
+      - pattern: $R->server->get("REMOTE_ADDR", ...)
+  - id: cwa-no-store-without-private-php
+    message: A bare no-store response is coalesced by Souin and one visitor can get another visitor's response. Add private.
+    severity: ERROR
+    languages: [php]
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: $H->set("Cache-Control", "$V", ...)
+              - pattern: |
+                  [..., "Cache-Control" => "$V", ...]
+              - pattern: |
+                  header("$V", ...)
+          - metavariable-regex: {metavariable: $V, regex: "(?is)^(?!.*\\bprivate\\b).*\\bno-store\\b"}
+      - patterns:
+          - pattern-either:
+              - pattern: $R->headers->addCacheControlDirective("no-store", ...)
+              - pattern: |
+                  $R->setCache([..., "no_store" => true, ...])
+          - pattern-not-inside: |
+              $R->setPrivate();
+              ...
+          - pattern-not-inside: |
+              $R->headers->addCacheControlDirective("private", ...);
+              ...
+          - pattern-not: |
+              $R->setCache([..., "private" => true, ...])
+  # Semgrep reads .ts files, not the <script> in a .vue file: keep server code that sets headers in .ts.
+  - id: cwa-no-store-without-private-js
+    message: A bare no-store response is coalesced by Souin and one visitor can get another visitor's response. Add private.
+    severity: ERROR
+    languages: [js, ts]
+    patterns:
+      - pattern-either:
+          - pattern: setResponseHeader($E, $K, "$V")
+          - pattern: setHeader($E, $K, "$V")
+          - pattern: appendResponseHeader($E, $K, "$V")
+          - pattern: $X.setHeader($K, "$V")
+          - pattern: $X.headers.set($K, "$V")
+          - patterns:
+              - pattern-inside: |
+                  {..., $K: "$V", ...}
+              - pattern: |
+                  $K: "$V"
+      - metavariable-regex: {metavariable: $K, regex: "(?i)^[\"\u0027]?cache-control[\"\u0027]?$"}
+      - metavariable-regex: {metavariable: $V, regex: "(?is)^(?!.*\\bprivate\\b).*\\bno-store\\b"}

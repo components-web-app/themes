@@ -1,0 +1,78 @@
+# What a user does with each theme: a new project from the released create-cwa, `cwa add` the theme from this
+# checkout, then the components' API tests (tests/run.sh) and the home page. The same steps as the README's Tests.
+name: release check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md', '.github/dependabot.yml']
+  pull_request:
+    paths-ignore: ['*.md', '.github/dependabot.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  theme:
+    name: Add ${{ matrix.theme }} to a new project
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [playground, cheese-shop]
+    env:
+      PROJECT: ${{ github.workspace }}/../theme-test
+      # The images' first build and installs on a runner take longer than bin/up's default 900 s.
+      CWA_UP_TIMEOUT: '1800'
+      DO_NOT_TRACK: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # The released create-cwa downloads its own tagged template: the project a user gets today.
+      # GITHUB_TOKEN (read-only) reaches the php container through compose, so composer isn't rate-limited.
+      - name: Create a project and start it
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: ${{ github.workspace }}/..
+        run: npx --yes create-cwa@latest theme-test --ci --pipeline none --theme none --start
+
+      - name: Add the theme from this checkout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          THEME: ${{ matrix.theme }}
+        working-directory: ${{ env.PROJECT }}
+        run: npx --yes -p create-cwa@latest cwa add theme "$GITHUB_WORKSPACE/$THEME" --yes
+
+      - name: Run the components' API tests
+        run: sh tests/run.sh "$PROJECT"
+
+      # Catches Vue that only breaks when it renders. The app restarts after cwa add and compiles on the first request.
+      - name: Check the home page renders
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          for attempt in $(seq 30); do
+            code=$(docker compose exec -T php curl -sk --max-time 60 --resolve localhost:443:127.0.0.1 -o /dev/null -w '%{http_code}' https://localhost/ | tr -d '\r')
+            [ "$code" = 200 ] && exit 0
+            echo "Attempt $attempt: the home page answered $code"
+            sleep 10
+          done
+          exit 1
+
+      - name: Show the stack's logs
+        if: failure()
+        working-directory: ${{ env.PROJECT }}
+        run: docker compose logs --no-color --tail 200 php app || true
