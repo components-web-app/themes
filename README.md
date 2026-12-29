@@ -27,7 +27,7 @@ A site has components, and at most one theme. A component is code: an entity, it
 | `title` | A heading, with a line of text under it | |
 | `video` | A YouTube or Vimeo video, with a picture until it plays | |
 
-They need `@cwa/nuxt` 2.0.0-alpha.55, and those with API code need api-components-bundle 2.0.0-alpha.70, for its `Cwa\ApiBundle` namespace.
+They need `@cwa/nuxt` 2.0.0-alpha.55, and those with API code need api-components-bundle 2.0.0-alpha.70, for its `Cwa\ApiBundle` namespace. `rich-text` needs more: `@cwa/nuxt` 2.0.0-beta.2 and api-components-bundle 2.0.0-beta.3, and for co-editing, `NUXT_CWA_COLLABORATION_SECRET` (32 characters or more, the same on every Nuxt server).
 
 ## Add one
 
